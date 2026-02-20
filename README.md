@@ -1,9 +1,9 @@
 # Codrops Logos
 
-## Codrops logomark:
-
-![Codrops Logomark](codrops_logomark.svg)
-
-## Codrops logo:
+Logo:
 
 ![Codrops Logo](codrops_logo.svg)
+
+Logomark:
+
+![Codrops Logomark](codrops_logomark.svg)
