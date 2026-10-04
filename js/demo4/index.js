@@ -3,9 +3,12 @@ import { preloadImages } from '../utils.js'; // Utility function to preload imag
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
+// Visitors who prefer reduced motion get a still grid: no smoothing and no lag
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Create a ScrollSmoother instance for smooth scrolling with lag effects
 const smoother = ScrollSmoother.create({
-  smooth: 1, // Smoothing factor for scroll (0 = no smoothing, 1 = full smoothing)
+  smooth: prefersReducedMotion ? 0 : 1, // Smoothing factor for scroll (0 = no smoothing, 1 = full smoothing)
   effects: true, // Enable lag/scroll-based effects
   normalizeScroll: true, // Prevents mobile address bar resizing, disables overscroll bounce, and ensures scroll value consistency
 });
@@ -14,6 +17,8 @@ const smoother = ScrollSmoother.create({
 const grid = document.querySelector('.grid');
 // Capture original .grid__item order before any DOM changes
 const originalItems = Array.from(grid.querySelectorAll('.grid__item'));
+// Lag effects of the current columns, killed before every rebuild
+let lagEffects = [];
 
 // Lag configuration constants
 const baseLag = 0.3; // Minimum starting lag
@@ -42,6 +47,10 @@ const groupItemsByColumn = () => {
  * Reset the grid
  */
 const clearGrid = () => {
+  // Kill the old columns' lag effects, or they keep running on the detached elements
+  lagEffects.forEach((effect) => effect.kill());
+  lagEffects = [];
+
   // Remove column wrappers
   grid.querySelectorAll('.grid__column').forEach((col) => col.remove());
 
@@ -87,7 +96,7 @@ const buildGrid = (columns, numColumns) => {
  */
 const applyLagEffects = (columnContainers) => {
   columnContainers.forEach(({ element, lag }) => {
-    smoother.effects(element, { speed: 1, lag }); // Apply per-column lag
+    lagEffects.push(...smoother.effects(element, { speed: 1, lag })); // Apply per-column lag
   });
 };
 
@@ -99,7 +108,7 @@ const init = () => {
   const { columns, numColumns } = groupItemsByColumn(); // Group items and get column count
   currentColumnCount = numColumns; // Store for layout change detection
   const columnContainers = buildGrid(columns, numColumns); // Build new layout
-  applyLagEffects(columnContainers); // Apply scroll effects
+  if (!prefersReducedMotion) applyLagEffects(columnContainers); // Apply scroll effects
 };
 
 /**

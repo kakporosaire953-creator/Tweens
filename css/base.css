@@ -8,7 +8,7 @@
   font-size: 14px;
   --color-text: #333;
   --color-bg: #fff;
-  --color-link: #929292;
+  --color-link: #767676;
   --color-link-hover: #000;
   --page-padding: 5vw;
   --c-gap: 5vw;
@@ -29,11 +29,15 @@ body {
 .demo-3 {
   --color-text: #ffffff;
   --color-bg: #5e5d59;
-  --color-link: #040404;
+  --color-link: #d9d9d9;
   --color-link-hover: #d63937;
 }
 
-.demo-4 {
+.demo-4,
+.demo-6,
+.demo-7,
+.demo-8,
+.demo-9 {
   --color-text: #ffffff;
   --color-link: #fece5c;
   --color-link-hover: #ffffff;
@@ -127,9 +131,7 @@ a {
   grid-template-columns: 100%;
   grid-template-areas:
     'title'
-    'back'
-    'archive'
-    'github'
+    'links'
     'demos'
     'info'
     'tags'
@@ -152,18 +154,11 @@ a {
     margin: 0;
   }
 
-  .frame__back {
-    grid-area: back;
-    justify-self: start;
-  }
-
-  .frame__archive {
-    grid-area: archive;
-    justify-self: start;
-  }
-
-  .frame__github {
-    grid-area: github;
+  .frame__links {
+    grid-area: links;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
   }
 
   .frame__tags {
@@ -180,6 +175,10 @@ a {
     gap: 1rem;
   }
 
+  .frame__demos-label {
+    color: var(--color-link);
+  }
+
   .frame__info {
     grid-area: info;
     margin: 0;
@@ -190,13 +189,18 @@ a {
   }
 
   @media screen and (min-width: 53em) {
-    grid-template-columns: auto auto auto auto auto 1fr;
+    grid-template-columns: auto auto auto 1fr;
     grid-template-rows: auto auto auto;
     grid-column-gap: 2rem;
     grid-template-areas:
-      'title back github archive tags sponsor'
-      'demos demos demos ... ... sponsor'
-      'info info info ... ... sponsor';
+      'title links tags sponsor'
+      'demos demos ... sponsor'
+      'info info ... sponsor';
+
+    /* A little more room between the links and the tags than the other columns get */
+    .frame__tags {
+      margin-left: 1.5rem;
+    }
 
     #cdawrap {
       justify-self: end;
@@ -264,15 +268,27 @@ a {
   }
 }
 
-.demo-4 {
+.demo-4,
+.demo-6,
+.demo-7,
+.demo-8,
+.demo-9 {
   --c-gap: 0vw;
 }
 
-.demo-4 .grid__item-caption {
+.demo-4 .grid__item-caption,
+.demo-6 .grid__item-caption,
+.demo-7 .grid__item-caption,
+.demo-8 .grid__item-caption,
+.demo-9 .grid__item-caption {
   display: none;
 }
 
-.demo-4 .grid {
+.demo-4 .grid,
+.demo-6 .grid,
+.demo-7 .grid,
+.demo-8 .grid,
+.demo-9 .grid {
   padding: 0;
   @media screen and (min-width: 65em) {
     --column-count: 9;
@@ -280,18 +296,85 @@ a {
   }
 }
 
-.demo-4 .frame {
+.demo-4 .frame,
+.demo-6 .frame,
+.demo-7 .frame,
+.demo-8 .frame,
+.demo-9 .frame {
   position: fixed;
   width: 100%;
   top: 0;
   left: 0;
   align-content: start;
-  height: 100vh;
+  height: 100svh;
+  /* On phones the frame stacks, so the top shade holds under it before fading */
+  --shade-hold: 13rem;
   background: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 0.85) 0rem,
-    rgba(0, 0, 0, 0) 20rem,
+    rgba(0, 0, 0, 0.85) var(--shade-hold),
+    rgba(0, 0, 0, 0) calc(var(--shade-hold) + 20rem),
     rgba(0, 0, 0, 0) calc(100% - 20rem),
     rgba(0, 0, 0, 0.85) 100%
   );
+
+  @media screen and (min-width: 53em) {
+    --shade-hold: 0rem;
+  }
+}
+
+/* 7 to 9 have different image sizes than 4 and 6, and the window's edges cut through the middle of their outer
+   columns. The grid stays exactly as wide as the window (nothing overflows, so phones never widen the page):
+   its outer tracks are half as wide and show the inner half of their images.
+   7: 6 columns' worth show on desktop (7 columns), 2 on phones (3). 8 and 9: 10 on desktop (11 columns), 4 on phones (5). */
+.demo-7 .grid,
+.demo-8 .grid,
+.demo-9 .grid {
+  --inner-columns: 1;
+  grid-template-columns: 0.5fr repeat(var(--inner-columns), 1fr) 0.5fr;
+
+  @media screen and (min-width: 65em) {
+    --inner-columns: 5;
+  }
+}
+
+.demo-8 .grid,
+.demo-9 .grid {
+  --inner-columns: 3;
+
+  @media screen and (min-width: 65em) {
+    --inner-columns: 9;
+  }
+}
+
+.demo-7 .grid__column:first-child,
+.demo-7 .grid__column:last-child,
+.demo-8 .grid__column:first-child,
+.demo-8 .grid__column:last-child,
+.demo-9 .grid__column:first-child,
+.demo-9 .grid__column:last-child {
+  overflow: clip;
+
+  .grid__item {
+    width: 200%;
+  }
+}
+
+.demo-7 .grid__column:first-child .grid__item,
+.demo-8 .grid__column:first-child .grid__item,
+.demo-9 .grid__column:first-child .grid__item {
+  margin-left: -100%;
+}
+
+/* Variations 6 to 9 draw the grid with WebGL, on a canvas behind the page (the frame stays on top) */
+
+.webgl {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.is-webgl .grid__item-img {
+  visibility: hidden;
 }

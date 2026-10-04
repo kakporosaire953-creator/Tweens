@@ -3,9 +3,12 @@ import { preloadImages } from '../utils.js'; // Utility function to preload imag
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
+// Visitors who prefer reduced motion get a still grid: no smoothing, no lag and no squeeze
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Create a ScrollSmoother instance for smooth, inertia-style scrolling
 const smoother = ScrollSmoother.create({
-  smooth: 1, // 0 = no smoothing, 1 = full smoothing
+  smooth: prefersReducedMotion ? 0 : 1, // 0 = no smoothing, 1 = full smoothing
   effects: true, // Enable per-element scroll effects (lag)
   normalizeScroll: true, // Stabilize mobile address bar, disable overscroll bounce, sync scroll values
 });
@@ -14,6 +17,8 @@ const smoother = ScrollSmoother.create({
 const grid = document.querySelector('.grid');
 // Capture original .grid__item order before any DOM changes
 const originalItems = Array.from(grid.querySelectorAll('.grid__item'));
+// Lag effects of the current columns, killed before every rebuild
+let lagEffects = [];
 
 // ──────────────── Lag Configuration ────────────────
 const baseLag = 0.5; // Base lag value for the center column
@@ -28,6 +33,9 @@ const scrollSensitivity = 4000; // px/sec of scroll required to reach full anima
 
 // ───────────── Optional Dead-Zone ────────────────
 const threshold = 700; // Scroll velocity below this has no scaling effect
+
+// Last values written, so frames where nothing changes (like when idle) skip the style writes
+let lastSi, lastSy, lastTo;
 
 /**
  * Divide all .grid__item elements into arrays by column index,
@@ -51,6 +59,10 @@ function groupItemsByColumn() {
  * Reset the grid
  */
 const clearGrid = () => {
+  // Kill the old columns' lag effects, or they keep running on the detached elements
+  lagEffects.forEach((effect) => effect.kill());
+  lagEffects = [];
+
   // Remove column wrappers
   grid.querySelectorAll('.grid__column').forEach((col) => col.remove());
 
@@ -93,7 +105,7 @@ function buildGrid(columns, colCount) {
  */
 function applyLagEffects(containers) {
   containers.forEach(({ el, lag }) => {
-    smoother.effects(el, { speed: 1, lag });
+    lagEffects.push(...smoother.effects(el, { speed: 1, lag }));
   });
 }
 
@@ -105,7 +117,7 @@ function init() {
   const { columns, colCount } = groupItemsByColumn();
   currentColumnCount = colCount;
   const containers = buildGrid(columns, colCount); // Build new layout
-  applyLagEffects(containers); // Apply lag effects
+  if (!prefersReducedMotion) applyLagEffects(containers); // Apply lag effects
 }
 
 /**
@@ -124,14 +136,19 @@ function updateVisualEffects() {
 
   const to = rawVel < 0 ? '50% 0%' : '50% 100%'; // Origin: up vs down scroll
 
+  if (si === lastSi && sy === lastSy && to === lastTo) return; // Nothing changed since last frame
+  lastSi = si;
+  lastSy = sy;
+  lastTo = to;
+
   // Apply CSS variables to grid
   grid.style.setProperty('--si', si);
   grid.style.setProperty('--sy', sy);
   grid.style.setProperty('--to', to);
 }
 
-// Run visual update on every animation frame via GSAP
-gsap.ticker.add(updateVisualEffects);
+// Run visual update on every animation frame via GSAP (not with reduced motion)
+if (!prefersReducedMotion) gsap.ticker.add(updateVisualEffects);
 
 /**
  * Helper to get current column count from CSS grid
