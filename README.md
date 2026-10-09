@@ -1,6 +1,6 @@
 # Building a Minimal Architecture Studio Landing Page with Astro & GSAP
 
-_A minimal landing page for a fictional architecture studio, built with Astro and GSAP, with a scroll-driven pixel transition between sections and a canvas-based pixel reveal for the project images._
+_A minimal landing page for a fictional architecture studio, built with Astro and GSAP, with a scroll-driven pixel transition between sections and a canvas-based pixel reveal for the project images. By [Kaisei Sadatoki](https://kaiseisadatoki-v4.vercel.app/)._
 
 ![Atelier North](https://tympanus.net/codrops/wp-content/uploads/2026/10/Frame-1348.png)
 
