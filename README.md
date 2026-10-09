@@ -6,7 +6,7 @@ _A minimal landing page for a fictional architecture studio, built with Astro an
 
 [Article on Codrops](https://tympanus.net/codrops/?p=123651)
 
-[Demo](https://ateliernorth.vercel.app/)
+[Demo](https://atelier-north.crnacura.workers.dev/)
 
 ## Installation
 
