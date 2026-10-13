@@ -17,12 +17,12 @@
   --r-gap: 3rem;
   --column: 80px;
   --column-count: 3;
-  --border-radius: 4px;
+  --preview-padding: 1.5rem;
 }
 
 html {
   height: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
@@ -144,7 +144,7 @@ a {
   display: grid;
   z-index: 1000;
   width: 100%;
-  height: 100vh;
+  height: 100svh;
   position: fixed;
   grid-column-gap: var(--c-gap);
   grid-row-gap: 0.5rem;
@@ -190,18 +190,32 @@ a {
     justify-self: end;
   }
 
-  &.frame--footer {
-    display: flex;
-    min-height: 300px;
-    align-items: end;
-    justify-content: space-between;
+  @media screen and (max-width: 53em) {
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto 1fr auto auto;
+    grid-template-areas: 'title' 'links' '.' 'tags' 'sponsor';
+
+    .frame__title {
+      text-align: left;
+    }
+
+    .frame__links {
+      justify-self: start;
+    }
+
+    .frame__tags,
+    .frame__links {
+      flex-wrap: wrap;
+    }
   }
 }
 
 .scene {
+  cursor: grab; /* The sliders can be dragged */
   perspective: 900px;
   position: relative;
-  height: 100vh;
+  height: 100svh;
+  overflow: clip;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -239,8 +253,10 @@ a {
   transform: translateZ(-550px) rotateY(0deg);
 }
 
-.scene:nth-child(even) .carousel {
-  transform: translateZ(-550px) rotateY(45deg);
+@media screen and (max-width: 53em) {
+  .carousel {
+    scale: 0.7 0.7 0.7;
+  }
 }
 
 .carousel__cell {
@@ -257,6 +273,7 @@ a {
   height: 100%;
   position: relative;
   transform-style: preserve-3d;
+  rotate: y calc(var(--lean, 0deg) + var(--spin-lean, 0deg)); /* Leans against the scroll and the drag (set from their speed), on top of GSAP's transform */
 }
 
 .card__face {
@@ -266,13 +283,6 @@ a {
   backface-visibility: hidden;
   background-image: var(--img);
   background-size: cover;
-}
-
-.card__face img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: var(--border-radius);
 }
 
 .card__face--back {
@@ -285,16 +295,21 @@ a {
   left: 0;
   width: 100%;
   height: 100%;
-  padding: 0 15vw;
+  padding: var(--preview-padding);
   display: grid;
-  align-content: center;
+  grid-template-rows: auto 1fr; /* The title and close at the top, the grid centered below */
+  align-items: center;
   justify-items: center;
   grid-row-gap: 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
 }
 
 .preview__header {
+  align-self: start;
   display: flex;
   width: 100%;
   align-items: flex-end;
@@ -313,23 +328,25 @@ a {
   padding: 0;
   margin: 0;
   font: inherit;
+  white-space: nowrap;
   cursor: pointer;
-  color: var(--color-close);
-  &:hover,
-  &:focus {
-    outline: none;
+  color: var(--color-link);
+  &:hover {
     color: var(--color-link-hover);
+  }
+  &:focus-visible {
+    outline: 2px solid red;
   }
 }
 
 .grid {
   padding: 1rem 0;
   display: grid;
-  grid-template-columns: repeat(var(--column-count), minmax(var(--column), 1fr));
+  grid-template-columns: repeat(var(--column-count), var(--column-width, minmax(var(--column), 1fr)));
+  justify-content: center;
   grid-column-gap: var(--c-gap);
   grid-row-gap: var(--r-gap);
   width: 100%;
-  perspective: 900px;
 }
 
 .grid__item {
@@ -338,11 +355,8 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  will-change: transform, clip-path;
   overflow: hidden;
-  border-radius: var(--border-radius);
   position: relative;
-  transform-style: preserve-3d;
 }
 
 .grid__item-image {
@@ -357,14 +371,44 @@ a {
   opacity: 0.7;
 }
 
+/* Hidden while the WebGL canvas draws it */
+.grid__item-image.is-drawn {
+  visibility: hidden;
+}
+
+/* While a slider is dragged */
+.is-dragging,
+.is-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+/* First in the page and without a z-index: below the carousel and the previews' text */
+.grid-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .grid__item-caption h3 {
   font-size: 1rem;
   font-weight: 400;
   margin: 0;
 }
 
-@media screen and (min-width: 65em) {
+@media screen and (min-width: 53em) {
   :root {
-    --column-count: 6;
+    --column-count: 5;
+    --c-gap: 4rem;
+    --r-gap: 2.5rem;
+    /* The 15 images in 5 columns and 3 rows, as big as fits: 3 rows in the screen's height
+       (minus the padding, the title, the gaps and the captions) or 5 columns in its width */
+    --column-width: min(
+      calc((100vw - 2 * var(--preview-padding) - 4 * var(--c-gap)) / 5),
+      calc((100svh - 2 * var(--preview-padding) - 5rem - 2 * var(--r-gap) - 3 * 1.6rem) / 3 * 0.8)
+    );
   }
 }
