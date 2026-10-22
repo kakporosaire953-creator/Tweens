@@ -15,15 +15,18 @@ Run this demo on a [local server](https://developer.mozilla.org/en-US/docs/Learn
 ## Credits
 
 - Images generated with [Midjourney](https://midjourney.com)
+- Animations with [GSAP](https://gsap.com) and ScrollTrigger
+- Smooth scrolling with [Lenis](https://lenis.dev)
+- Font: [Marlide Display Variable](https://fonts.adobe.com/fonts/marlide-display-variable) (Adobe Fonts)
 
 ## Misc
 
-Follow Codrops: [Twitter](http://www.twitter.com/codrops), [Facebook](http://www.facebook.com/codrops), [GitHub](https://github.com/codrops), [Instagram](https://www.instagram.com/codropsss/)
+Follow Codrops: [X](https://x.com/codrops), [Facebook](https://www.facebook.com/codrops), [GitHub](https://github.com/codrops), [Instagram](https://www.instagram.com/codropsss/)
 
 ## License
 [MIT](LICENSE)
 
-Made with :blue_heart:  by [Codrops](http://www.codrops.com)
+Made with :blue_heart:  by [Codrops](https://tympanus.net/codrops)
 
 
 

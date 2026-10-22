@@ -31,25 +31,31 @@ const initSmoothScrolling = () => {
 	// Update ScrollTrigger each time the user scrolls
 	lenis.on('scroll', () => ScrollTrigger.update());
 
-	// Define a function to run at each animation frame
-	const scrollFn = (time) => {
-		lenis.raf(time); // Run Lenis' requestAnimationFrame method
-		requestAnimationFrame(scrollFn); // Recursively call scrollFn on each frame
+	// Drive Lenis from GSAP's ticker, so the scroll and the animations update in the same frame
+	const update = (time) => lenis.raf(time * 1000); // GSAP's time is in seconds, Lenis' in milliseconds
+	gsap.ticker.add(update);
+	// Turn off GSAP's lag smoothing, so the scroll never jumps after a slow frame
+	gsap.ticker.lagSmoothing(0);
+
+	// Return a function that stops the smooth scrolling again
+	return () => {
+		gsap.ticker.remove(update);
+		lenis.destroy();
 	};
-	// Start the animation frame loop
-	requestAnimationFrame(scrollFn);
 };
 
 const scroll = () => {
 	mergedItems.forEach(item => {
 		gsap.to(item.wrapper, {
 			ease: 'none',
-			startAt: {transformOrigin:  `${1.5*(window.innerWidth-item.element.getBoundingClientRect()['left'])}px 0%`},
+			// A function, so the pivot is measured again for the new width when the window resizes
+			startAt: {transformOrigin: () => `${1.5*(window.innerWidth-item.element.getBoundingClientRect().left)}px 0%`},
 			scrollTrigger: {
 				trigger: item.element,
 				start: 'clamp(top bottom)',
 				end: 'clamp(bottom top)',
-				scrub: true
+				scrub: true,
+				invalidateOnRefresh: true
 			},
 			rotation: (item.column+1)*2,
 			xPercent: (item.column+1)*14,
@@ -58,9 +64,14 @@ const scroll = () => {
 	});
 }
 
-// Preload images, initialize smooth scrolling, apply scroll-triggered animations, and remove loading class from body
-preloadImages('.column__item-img').then(() => {
-	initSmoothScrolling();
-	scroll();
+// Preload images and fonts, initialize smooth scrolling, apply scroll-triggered animations, and remove loading class from body
+Promise.all([preloadImages('.column__item-img'), document.fonts.ready]).then(() => {
+	// Only when the visitor hasn't asked for reduced motion: otherwise the grid stays still and the page scrolls natively
+	gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+		const stopSmoothScrolling = initSmoothScrolling();
+		scroll();
+		// Undo it all if the setting changes (GSAP reverts the animations itself)
+		return stopSmoothScrolling;
+	});
 	document.body.classList.remove('loading');
 });

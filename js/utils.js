@@ -1,8 +1,11 @@
-// Preload images
+// Preload images (an img's own source, or an element's background image)
 const preloadImages = (selector = 'img') => {
-    return new Promise((resolve) => {
-        imagesLoaded(document.querySelectorAll(selector), {background: true}, resolve);
-    });
+    return Promise.all(gsap.utils.toArray(selector).map(el => {
+        const img = new Image();
+        img.src = el.tagName === 'IMG' ? el.src : getComputedStyle(el).backgroundImage.slice(5, -2);
+        // A broken image shouldn't keep the page from showing
+        return img.decode().catch(() => {});
+    }));
 };
 
 // Helper function that lets you dynamically figure out a grid's rows/columns as well as further refine those with "odd" or "even" ones
