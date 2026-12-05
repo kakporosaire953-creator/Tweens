@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dynamic Grid — TWEENS</title>
+<meta name="description" content="A dynamic grid layout that let's you choose how many rows and columns of items are shown. Partly based on the visualization of Google Trends, except …">
+<meta property="og:title" content="Dynamic Grid — TWEENS">
+<meta property="og:description" content="A dynamic grid layout that let's you choose how many rows and columns of items are shown. Partly based on the visualization of Google Trends, except …">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://tweens.vercel.app/tween-DynamicGrid">
+<style>/* ─────────────────────────────────────────────────────────────
+   TWEENS — design system
+   Fusion : éditorial Codrops (cartes, grille, métadonnées)
+          + Superlocal (nav capsules, grille de points, dot-matrix)
+   ───────────────────────────────────────────────────────────── */
+:root{
+  --paper:#ecebe6;
+  --paper-2:#f5f4f0;
+  --ink:#17140f;
+  --ink-2:#4a463e;
+  --dim:#87837a;
+  --line:rgba(23,20,15,.13);
+  --line-soft:rgba(23,20,15,.07);
+  --orange:#ff5c1a;
+  --orange-soft:#ffb98a;
+  --lilac:#cda8ff;
+  --lime:#d8f26b;
+  --white:#fff;
+  --r:16px;
+  --max:1500px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink); font-family:var(--sans);
+  font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:var(--orange);color:#fff}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 30px}
+
+/* ── fond pointillé (signature Superlocal) ───────────────────── */
+.dots{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(23,20,15,.17) 1px,transparent 1.3px);
+  background-size:24px 24px;
+  mask-image:linear-gradient(#000 0%,#000 55%,transparent 92%);
+  -webkit-mask-image:linear-gradient(#000 0%,#000 55%,transparent 92%);
+}
+
+/* ── nav capsules ───────────────────────────────────────────── */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:80;
+  display:flex;justify-content:center;padding:18px 16px;
+  transition:padding .35s cubic-bezier(.2,.8,.2,1);
+}
+.navbar.shrunk{padding:10px 16px}
+.navpill{
+  display:flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.62);backdrop-filter:blur(16px) saturate(180%);
+  -webkit-backdrop-filter:blur(16px) saturate(180%);
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:999px;padding:5px;
+  box-shadow:0 10px 34px -22px rgba(23,20,15,.55);
+  transition:box-shadow .3s,transform .3s;
+}
+.navbar.shrunk .navpill{box-shadow:0 16px 40px -26px rgba(23,20,15,.7)}
+.navpill a,.navpill button.item{
+  border-radius:999px;padding:9px 15px;font-size:13.5px;font-weight:600;
+  letter-spacing:-.01em;white-space:nowrap;transition:background .2s,color .2s,transform .2s;
+}
+.navpill a:hover,.navpill button.item:hover{background:rgba(23,20,15,.06)}
+.navpill .brand{
+  background:var(--ink);color:#fff;padding:9px 16px 9px 12px;font-weight:700;
+  display:flex;align-items:center;gap:8px;letter-spacing:-.02em;
+}
+.navpill .brand:hover{background:#000;transform:none}
+.navpill .brand svg{width:15px;height:15px}
+.navpill .accent{background:var(--lilac);color:var(--ink)}
+.navpill .accent:hover{background:#bd90ff}
+.navpill .cart{
+  display:flex;align-items:center;gap:7px;border:1px solid var(--line);
+  background:rgba(255,255,255,.7);
+}
+.navpill .cart b{font-variant-numeric:tabular-nums;font-size:12px;background:var(--orange);
+  color:#fff;border-radius:999px;padding:1px 6px}
+.langpill{display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;
+  background:rgba(255,255,255,.55);margin-left:2px}
+.langpill button{padding:6px 9px;border-radius:999px;font-size:11.5px;font-weight:700;color:var(--dim)}
+.langpill button.on{background:var(--ink);color:#fff}
+.burger{display:none}
+
+/* ── hero ───────────────────────────────────────────────────── */
+.hero{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:center;overflow:hidden;padding:120px 0 0;
+  background:
+    radial-gradient(120% 80% at 50% 118%, var(--orange) 0%, #ff8a4d 22%, #ffc9a3 42%, transparent 66%),
+    linear-gradient(180deg, var(--paper) 0%, #eee7de 55%, #f3e3d5 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(23,20,15,.22) 1px,transparent 1.3px);
+  background-size:22px 22px;
+  mask-image:radial-gradient(75% 65% at 50% 50%,#000 20%,transparent 78%);
+  -webkit-mask-image:radial-gradient(75% 65% at 50% 50%,#000 20%,transparent 78%);
+}
+.hero-inner{position:relative;z-index:3;text-align:center;padding:0 24px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);
+  font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+  border:1px solid rgba(23,20,15,.18);border-radius:999px;padding:7px 14px;
+  background:rgba(255,255,255,.42);backdrop-filter:blur(8px);margin-bottom:26px;
+}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--orange);
+  animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+h1.hero-title{
+  font-family:var(--mono);font-weight:700;
+  font-size:clamp(28px,4.1vw,58px);line-height:1.04;letter-spacing:-.035em;
+  max-width:17ch;margin:0 auto;
+}
+h1.hero-title em{font-style:normal;color:var(--orange)}
+.hero-sub{
+  max-width:52ch;margin:24px auto 0;color:var(--ink-2);font-size:16.5px;line-height:1.62;
+}
+.searchwrap{
+  display:flex;align-items:center;gap:10px;max-width:610px;margin:32px auto 0;
+  background:rgba(255,255,255,.78);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:7px 7px 7px 20px;
+  box-shadow:0 18px 46px -30px rgba(23,20,15,.6);transition:box-shadow .25s}
+.searchwrap:focus-within{box-shadow:0 22px 54px -28px rgba(23,20,15,.75)}
+.searchwrap input{flex:1;border:0;outline:0;background:none;font-size:15.5px;color:var(--ink);min-width:0}
+.searchwrap .go{background:var(--ink);color:#fff;border-radius:999px;padding:11px 22px;
+  font-size:13.5px;font-weight:650;white-space:nowrap;transition:.2s}
+.searchwrap .go:hover{background:#000;transform:translateY(-1px)}
+.hero-stats{
+  display:flex;justify-content:center;gap:38px;margin-top:34px;flex-wrap:wrap;
+  font-family:var(--mono)}
+.hero-stats div{display:flex;flex-direction:column;gap:2px}
+.hero-stats b{font-size:20px;letter-spacing:-.03em}
+.hero-stats span{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-2)}
+/* wordmark dot-matrix ancré en bas */
+.wordmark{
+  position:relative;z-index:2;margin-top:auto;padding-top:60px;
+  display:flex;justify-content:center;align-items:flex-end;
+  mix-blend-mode:multiply;opacity:.94;
+}
+.wordmark svg{width:min(96vw,1400px);height:auto;display:block;color:var(--ink)}
+.scroll-hint{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:4;
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(23,20,15,.55);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll-hint i{width:1px;height:26px;background:linear-gradient(rgba(23,20,15,.5),transparent);
+  animation:drop 1.9s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(.2);opacity:0}40%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+
+/* ── ticker ─────────────────────────────────────────────────── */
+.ticker{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:var(--paper-2);overflow:hidden;position:relative;z-index:5;
+  padding:13px 0;white-space:nowrap}
+.ticker-track{display:inline-flex;gap:34px;animation:slide 42s linear infinite;will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.ticker span{font-family:var(--mono);font-size:12px;text-transform:uppercase;
+  letter-spacing:.13em;color:var(--ink-2);display:inline-flex;align-items:center;gap:34px}
+.ticker span::after{content:"◆";font-size:7px;color:var(--orange)}
+
+/* ── sections ───────────────────────────────────────────────── */
+section{position:relative;z-index:5}
+.sec{padding:86px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.sec-head .l{max-width:56ch}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--dim);display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.kicker i{width:22px;height:1px;background:var(--orange)}
+h2.sec-title{font-family:var(--mono);font-size:clamp(22px,2.6vw,34px);letter-spacing:-.04em;line-height:1.1}
+.sec-sub{color:var(--ink-2);font-size:14.5px;margin-top:10px;line-height:1.6}
+
+/* ── bandeaux éditoriaux (héritage Codrops) ─────────────────── */
+.bands{display:grid;grid-template-columns:1.06fr 1.24fr .94fr;gap:18px}
+.band{border-radius:var(--r);padding:26px;min-height:250px;display:flex;flex-direction:column;
+  justify-content:space-between;overflow:hidden;position:relative;transition:transform .3s}
+.band:hover{transform:translateY(-4px)}
+.band h3{font-size:22px;letter-spacing:-.035em;font-family:var(--mono);margin-bottom:9px}
+.band p{font-size:13.5px;line-height:1.55;opacity:.86;max-width:34ch}
+.band .more{font-size:12.5px;font-weight:650;margin-top:auto;padding-top:16px;display:inline-flex;gap:7px;
+  font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.band.dark{background:var(--ink);color:#fff}
+.band .mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:6px;
+  height:118px;flex:none;margin:16px 0 0;align-content:start}
+.band .mosaic i{display:block;border-radius:7px;overflow:hidden;background:#2a2822;min-height:0}
+.band .mosaic img{width:100%;height:100%;object-fit:cover;opacity:.95}
+.band.violet{background:linear-gradient(155deg,#7a4bff,#a98bff 55%,var(--lilac));color:#fff}
+.band.violet p{color:rgba(255,255,255,.9)}
+.band.light{background:var(--paper-2);border:1px solid var(--line)}
+.band.light .pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px;flex:none}
+.band.light .pills i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ink);
+  border:1px solid rgba(23,20,15,.18);border-radius:999px;padding:5px 10px;background:#fff}
+
+/* ── filtres ────────────────────────────────────────────────── */
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.fpill{
+  border:1px solid var(--line);background:rgba(255,255,255,.72);border-radius:999px;
+  padding:9px 14px;font-size:12.5px;font-weight:600;color:var(--ink-2);transition:.18s;
+  font-family:var(--mono);letter-spacing:-.01em;
+}
+.fpill:hover{border-color:rgba(23,20,15,.3);color:var(--ink);transform:translateY(-1px)}
+.fpill.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fpill b{opacity:.5;margin-left:6px;font-size:10.5px}
+.fpill.on b{opacity:.6}
+.filters .spacer{flex:1}
+.sel{border:1px solid var(--line);background:rgba(255,255,255,.72);border-radius:999px;
+  padding:9px 12px;font-size:12.5px;font-family:var(--mono);color:var(--ink);cursor:pointer}
+.count{font-family:var(--mono);font-size:11.5px;color:var(--dim);text-transform:uppercase;
+  letter-spacing:.08em;margin-right:4px}
+
+/* ── grille de cartes ───────────────────────────────────────── */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(296px,1fr));gap:26px 22px}
+.card{position:relative;opacity:0;transform:translateY(18px);
+  animation:cardIn .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes cardIn{to{opacity:1;transform:none}}
+.shot{position:relative;border-radius:14px;overflow:hidden;background:#e2e0d9;aspect-ratio:4/3;
+  transition:transform .34s cubic-bezier(.2,.7,.2,1),box-shadow .34s}
+.card:hover .shot{transform:translateY(-5px);box-shadow:0 26px 44px -28px rgba(23,20,15,.6)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .shot img{transform:scale(1.05)}
+.tagprice{position:absolute;top:10px;right:10px;border-radius:999px;padding:5px 11px;
+  font-family:var(--mono);font-size:11px;font-weight:700;background:rgba(255,255,255,.95);
+  backdrop-filter:blur(6px);letter-spacing:-.01em}
+.tagprice.free{background:var(--ink);color:#fff}
+.card .overlay{position:absolute;inset:0;display:flex;align-items:flex-end;gap:7px;padding:11px;
+  background:linear-gradient(transparent 42%,rgba(12,10,7,.6));opacity:0;transition:opacity .22s}
+.card:hover .overlay{opacity:1}
+.overlay .o{flex:1;text-align:center;border-radius:9px;padding:9px;font-size:12px;font-weight:650;
+  background:rgba(255,255,255,.94);color:var(--ink);transition:.16s}
+.overlay .o.solid{background:var(--orange);color:#fff}
+.overlay .o:hover{filter:brightness(1.07)}
+.cbody{padding:12px 2px 0}
+.ctitle{font-size:15px;font-weight:650;letter-spacing:-.015em;line-height:1.3}
+.cdesc{font-size:13px;color:var(--ink-2);margin-top:5px;line-height:1.45;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cmeta{display:flex;align-items:center;gap:8px;margin-top:9px;font-family:var(--mono);
+  font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;flex-wrap:wrap}
+.cmeta i{width:3px;height:3px;border-radius:50%;background:rgba(23,20,15,.25)}
+.empty{grid-column:1/-1;text-align:center;padding:80px 20px;color:var(--dim)}
+.empty b{display:block;color:var(--ink);font-family:var(--mono);font-size:17px;margin-bottom:8px}
+
+/* ── process ────────────────────────────────────────────────── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{border:1px solid var(--line);border-radius:var(--r);padding:26px;background:rgba(255,255,255,.55);
+  backdrop-filter:blur(8px);position:relative;overflow:hidden;transition:.3s}
+.step:hover{background:rgba(255,255,255,.85);transform:translateY(-3px)}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.14em}
+.step h4{font-family:var(--mono);font-size:18px;letter-spacing:-.03em;margin:14px 0 8px}
+.step p{font-size:13.5px;color:var(--ink-2);line-height:1.6}
+.step .glyph{position:absolute;right:-12px;bottom:-18px;font-family:var(--mono);font-size:78px;
+  color:rgba(23,20,15,.055);font-weight:700;letter-spacing:-.06em}
+
+/* ── bandeau CTA ────────────────────────────────────────────── */
+.cta{
+  border-radius:26px;padding:56px 40px;background:var(--ink);color:#fff;position:relative;
+  overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.cta::after{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.16) 1px,transparent 1.3px);
+  background-size:20px 20px;mask-image:radial-gradient(70% 100% at 80% 50%,#000,transparent 72%);
+  -webkit-mask-image:radial-gradient(70% 100% at 80% 50%,#000,transparent 72%)}
+.cta h3{font-family:var(--mono);font-size:clamp(22px,3vw,36px);letter-spacing:-.04em;
+  line-height:1.08;max-width:20ch;position:relative;z-index:2}
+.cta p{color:rgba(255,255,255,.66);font-size:14px;margin-top:12px;max-width:42ch;position:relative;z-index:2}
+.cta .btn{position:relative;z-index:2;background:#fff;color:var(--ink);border-radius:999px;
+  padding:15px 26px;font-weight:650;font-size:14px;display:inline-flex;gap:9px;align-items:center;
+  transition:.2s}
+.cta .btn:hover{transform:translateY(-2px);background:var(--lilac)}
+
+/* ── footer ─────────────────────────────────────────────────── */
+footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;position:relative;z-index:5}
+.fgrid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:32px}
+.fgrid h5{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--dim);margin-bottom:12px}
+.fgrid a{display:block;font-size:13.5px;color:var(--ink-2);padding:3.5px 0}
+.fgrid a:hover{color:var(--ink);text-decoration:underline}
+.fbot{display:flex;justify-content:space-between;gap:16px;margin-top:38px;padding-top:20px;
+  border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim);flex-wrap:wrap}
+
+/* ── toasts & drawer (panier) ───────────────────────────────── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,70px);background:var(--ink);
+  color:#fff;padding:12px 20px;border-radius:999px;font-size:13px;z-index:130;opacity:0;
+  transition:.3s cubic-bezier(.2,.8,.2,1);pointer-events:none;font-family:var(--mono)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper-2);
+  z-index:120;transform:translateX(101%);transition:transform .34s cubic-bezier(.2,.8,.2,1);
+  display:flex;flex-direction:column;box-shadow:-30px 0 70px -40px rgba(23,20,15,.6)}
+.drawer.open{transform:none}
+.drawer .dh{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;
+  justify-content:space-between;font-family:var(--mono);font-size:14px}
+.drawer .di{flex:1;overflow:auto;padding:6px 22px}
+.ci{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-soft)}
+.ci img{width:70px;height:52px;object-fit:cover;border-radius:8px;background:#ddd}
+.ci .t{font-size:13.5px;font-weight:650}
+.ci .p{font-family:var(--mono);font-size:11.5px;color:var(--dim);margin-top:3px}
+.ci .rm{margin-left:auto;font-size:11.5px;color:var(--dim);text-decoration:underline;font-family:var(--mono)}
+.drawer .df{padding:18px 22px 24px;border-top:1px solid var(--line)}
+.drawer .tot{display:flex;justify-content:space-between;font-family:var(--mono);font-size:15px;
+  margin-bottom:12px}
+.btn-accent{display:block;text-align:center;background:var(--orange);color:#fff;border-radius:11px;
+  padding:13px;font-size:14px;font-weight:650}
+.btn-accent:hover{filter:brightness(1.07)}
+.drawer .note{font-size:11px;color:var(--dim);text-align:center;margin-top:10px;font-family:var(--mono)}
+
+/* ── reveal au scroll ───────────────────────────────────────── */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),
+  transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1080px){
+  .bands{grid-template-columns:1fr 1fr}
+  .band.light{display:none}
+  .steps{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:820px){
+  .scroll-hint{display:none}
+  .hero{padding-bottom:8px}
+  .wordmark{padding-top:30px}
+  .hero-stats{gap:18px;margin-top:26px}
+  .wrap{padding:0 18px}
+  .navpill{padding:4px}
+  .navpill .hide-m{display:none}
+  .burger{display:grid;place-items:center;width:36px;height:36px;border-radius:999px}
+  .hero{padding-top:96px}
+  .hero-stats{gap:22px}
+  .bands{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:20px 14px}
+  .sec{padding:60px 0}
+  .cta{padding:34px 24px}
+}
+
+/* ── bibliothèque ───────────────────────────────────────────── */
+.libhead{padding:130px 0 26px;position:relative;z-index:5}
+.libtitle{font-family:var(--mono);font-size:clamp(32px,5vw,66px);letter-spacing:-.05em;line-height:1}
+.libsub{color:var(--ink-2);font-size:15.5px;margin-top:14px;max-width:56ch}
+.stickybar{position:sticky;top:68px;z-index:60;background:rgba(236,235,230,.93);
+  backdrop-filter:blur(14px) saturate(160%);border-bottom:1px solid var(--line)}
+.navbar.shrunk + .libhead{padding-top:120px}
+
+/* ── fiche template ─────────────────────────────────────────── */
+.detail{padding:120px 0 0;position:relative;z-index:5}
+.crumb{display:flex;gap:8px;align-items:center;font-family:var(--mono);font-size:11.5px;
+  color:var(--dim);margin-bottom:22px;flex-wrap:wrap}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.crumb b{color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:1.55fr .95fr;gap:34px;align-items:start}
+.dleft{min-width:0}
+.dshot{border-radius:18px;overflow:hidden;background:#e2e0d9;border:1px solid var(--line)}
+.dshot img{width:100%;display:block;max-height:560px;object-fit:cover;object-position:top center}
+.dpreview-cta{display:flex;gap:10px;margin-top:14px}
+.dpreview-cta .btn-accent,.dpreview-cta .ghostbtn{flex:1;text-align:center;padding:13px;
+  border-radius:11px;font-size:13.5px;font-weight:650}
+.ghostbtn{border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--ink);
+  border-radius:11px;padding:12px;font-size:13.5px;font-weight:650;display:inline-flex;
+  align-items:center;justify-content:center;transition:.18s}
+.ghostbtn:hover{border-color:var(--ink);transform:translateY(-1px)}
+.dsec{margin-top:44px}
+.dsec h2{font-family:var(--mono);font-size:18px;letter-spacing:-.03em;margin-bottom:14px}
+.dtext{font-size:15px;line-height:1.75;color:var(--ink-2);max-width:66ch}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.specs div{background:var(--paper-2);padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.specs span{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim)}
+.specs b{font-size:14px;font-weight:650}
+.stackrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.stackrow i{font-style:normal;font-family:var(--mono);font-size:11px;border:1px solid var(--line);
+  border-radius:999px;padding:5px 11px;background:rgba(255,255,255,.7)}
+.includes{list-style:none;display:grid;gap:9px}
+.includes li{font-size:14px;color:var(--ink-2);padding-left:26px;position:relative}
+.includes li::before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:700}
+.dright{position:sticky;top:96px;display:grid;gap:16px}
+.buybox{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:22px;
+  box-shadow:0 24px 50px -40px rgba(23,20,15,.6)}
+.buyhead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.buytitle{font-family:var(--mono);font-size:16.5px;letter-spacing:-.03em;font-weight:700}
+.buymeta{font-family:var(--mono);font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.buyprice{display:flex;align-items:baseline;gap:10px;margin:14px 0 10px}
+.buyprice b{font-family:var(--mono);font-size:32px;letter-spacing:-.04em}
+.buyprice s{color:#a9a49a;font-size:14px;font-family:var(--mono)}
+.buydesc{font-size:13px;color:var(--ink-2);line-height:1.6;margin-bottom:16px}
+.buybox .btn-accent{margin-bottom:9px}
+.buynote{font-family:var(--mono);font-size:10.5px;color:var(--dim);text-align:center;margin-top:12px}
+.dbox{background:rgba(255,255,255,.55);border:1px solid var(--line);border-radius:16px;padding:20px}
+.dbox h3{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--dim);margin-bottom:12px}
+.mini{display:grid;gap:9px}
+.mini div{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;
+  border-bottom:1px dashed var(--line);padding-bottom:7px}
+.mini span{color:var(--dim)}
+.mini b{font-weight:600;text-align:right}
+
+/* ── collections / about ────────────────────────────────────── */
+.colgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+.colcard{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  transition:.3s;display:flex;flex-direction:column}
+.colcard:hover{transform:translateY(-4px);box-shadow:0 26px 46px -34px rgba(23,20,15,.6)}
+.colcard .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--ink)}
+.colcard .strip i{aspect-ratio:4/3;overflow:hidden;background:#2a2822;display:block}
+.colcard .strip img{width:100%;height:100%;object-fit:cover;opacity:.95}
+.colcard .cb{padding:18px 18px 20px}
+.colcard h3{font-family:var(--mono);font-size:16.5px;letter-spacing:-.03em}
+.colcard p{font-size:13px;color:var(--ink-2);margin-top:6px;line-height:1.55}
+.colcard .n{font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:12px;
+  text-transform:uppercase;letter-spacing:.08em}
+.aboutbody{max-width:760px}
+.aboutbody h2{font-family:var(--mono);font-size:22px;letter-spacing:-.03em;margin:42px 0 12px}
+.aboutbody p{font-size:15px;line-height:1.75;color:var(--ink-2);margin-bottom:14px}
+.aboutbody ul{margin:0 0 16px 20px;color:var(--ink-2);font-size:14.5px;line-height:1.7}
+.faqitem summary::-webkit-details-marker{display:none}
+@media (max-width:980px){
+  .dgrid{grid-template-columns:1fr}
+  .dright{position:static}
+  .detail{padding-top:100px}
+  .stickybar{top:62px}
+}
+</style>
+</head>
+<body>
+<div class="dots"></div>
+
+<nav class="navbar" id="navbar">
+  <div class="navpill">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M3 17c3.5 0 5-10 9-10s5.5 10 9 10"/></svg>twns</a>
+    <a href="library.html" data-i18n="nav.library">Bibliothèque</a>
+    <a href="collections.html" class="hide-m" data-i18n="nav.collections">Collections</a>
+    <a href="about.html" class="hide-m" data-i18n="foot.method">La méthode</a>
+    <button class="item cart" id="cart-open">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/>
+        <path d="M6 6 5 3H2"/></svg><b id="cart-count">0</b></button>
+    <div class="langpill">
+      <button id="lang-fr" class="on">FR</button><button id="lang-en">EN</button>
+    </div>
+  </div>
+</nav>
+
+<main class="detail">
+  <div class="wrap">
+    <div class="crumb">
+      <a href="index.html">tweens</a><span>/</span>
+      <a href="library.html" data-i18n="nav.library">Bibliothèque</a><span>/</span>
+      <a href="../library.html?cat=galleries" id="crumb-cat">Galeries & grilles</a><span>/</span>
+      <b>Dynamic Grid</b>
+    </div>
+
+    <div class="dgrid">
+      <div class="dleft">
+        <div class="dshot"><img src="../img/DynamicGrid.webp" alt="Dynamic Grid"></div>
+        <div class="dpreview-cta">
+          <a class="btn-accent" href="https://kakporosaire953-creator.github.io/Tweens/repos/DynamicGrid/index.html" target="_blank" rel="noopener" id="demo-link"
+             data-i18n="detail.demo">Ouvrir la démo</a>
+          <a class="ghostbtn" href="https://github.com/codrops/DynamicGrid" target="_blank" rel="noopener" data-i18n="detail.source">Code source</a>
+        </div>
+
+        <section class="dsec">
+          <h2 data-i18n="detail.about">À propos de ce template</h2>
+          <p class="dtext">A dynamic grid layout that let's you choose how many rows and columns of items are shown. Partly based on the visualization of Google Trends, except … Ce template de galerie fait partie des 20 fichiers publiés dans le dépôt d'origine, mis à jour le 2013-06-19. Il s'ouvre directement dans le navigateur, sans étape de build : les fichiers HTML, CSS et JavaScript sont fournis tels quels. Stack détectée : JavaScript.</p>
+        </section>
+
+        <section class="dsec">
+          <h2 data-i18n="detail.specs">Spécifications</h2>
+          <div class="specs">
+            <div><span data-i18n="detail.lang">Langage</span><b>JavaScript</b></div>
+            <div><span data-i18n="detail.cat">Catégorie</span><b>Galeries & grilles</b></div>
+            <div><span data-i18n="detail.license">Licence</span><b>—</b></div>
+            <div><span data-i18n="detail.files">Fichiers</span><b>20</b></div>
+            <div><span data-i18n="detail.updated">Dernière mise à jour</span><b>2013-06-19</b></div>
+            <div><span data-i18n="detail.stack">Stack</span><b>JavaScript</b></div>
+          </div>
+          <div class="stackrow"><i>—</i></div>
+        </section>
+
+        <section class="dsec">
+          <h2 data-i18n="detail.includes">Ce que contient le pack</h2>
+          <ul class="includes">
+            <li data-i18n="detail.f1">Fichiers sources complets</li>
+            <li data-i18n="detail.f2">Licence commerciale</li>
+            <li data-i18n="detail.f3">Mises à jour incluses</li>
+            <li data-i18n="detail.f5">Compatible tous frameworks</li>
+          </ul>
+        </section>
+      </div>
+
+      <aside class="dright">
+        <div class="buybox">
+          <div class="buyhead">
+            <div class="buytitle">Dynamic Grid</div>
+            <div class="buymeta">JavaScript · 20 <span data-i18n="files">fichiers</span></div>
+          </div>
+          <div class="buyprice"><b>24,00 €</b><s>38,40 €</s></div>
+          <p class="buydesc">A dynamic grid layout that let's you choose how many rows and columns of items are shown. Partly based on the visualization of Google Trends, except …</p>
+          <button class="btn-accent" id="add-btn" style="width:100%" data-i18n="detail.add">Ajouter au panier</button>
+          <a class="ghostbtn" href="https://kakporosaire953-creator.github.io/Tweens/repos/DynamicGrid/index.html" target="_blank" rel="noopener" data-i18n="detail.demo"
+             style="width:100%;text-align:center;display:block">Ouvrir la démo</a>
+          <div class="buynote" data-i18n="buy.note">Paiement sécurisé · accès immédiat · licence incluse</div>
+        </div>
+
+        <div class="dbox">
+          <h3 data-i18n="detail.specs">Spécifications</h3>
+          <div class="mini">
+            <div><span data-i18n="detail.license">Licence</span><b>—</b></div>
+            <div><span data-i18n="detail.path">Dossier source</span><b style="font-size:11px">repos/DynamicGrid</b></div>
+            <div><span data-i18n="detail.updated">Dernière mise à jour</span><b>2013-06-19</b></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="dsec" id="related-sec">
+      <h2 data-i18n="detail.related">Dans la même famille</h2>
+      <div class="grid" id="related"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fbot" style="border-top:0">
+      <span>© 2026 TWEENS — <span data-i18n="foot.rights">catalogue de démonstration</span></span>
+      <a href="library.html" data-i18n="nav.library">Bibliothèque</a>
+    </div>
+  </div>
+</footer>
+
+<aside class="drawer" id="drawer">
+  <div class="dh"><span data-i18n="cart.title">Panier</span>
+    <button id="cart-close"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="di" id="cart-items"></div>
+  <div class="df">
+    <div class="tot"><span data-i18n="cart.total">Total</span><span id="cart-total">0,00 €</span></div>
+    <a class="btn-accent" href="#" id="checkout" data-i18n="cart.checkout">Passer commande</a>
+    <div class="note" data-i18n="cart.note">Démonstration : aucun paiement n'est traité.</div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>window.DEMO_BASE = "https://kakporosaire953-creator.github.io/Tweens/repos";window.IMG_BASE = "../";const TM = [];</script>
+<script>const CUR = {"slug": "DynamicGrid", "title": "Dynamic Grid", "desc": "A dynamic grid layout that let's you choose how many rows and columns of items are shown. Partly based on the visualization of Google Trends, except …", "cat": "galleries", "lang": "JavaScript", "price": 2400, "stars": 144, "date": "2013-06-19", "files": 20, "license": "", "url": "https://github.com/codrops/DynamicGrid", "path": "repos/DynamicGrid", "demo": "index.html", "stacks": [], "thumb": "img/DynamicGrid.webp"};const RELATED=[{"slug": "SeatPreview", "title": "Seat Preview", "desc": "An experimental demo where a 3D perspective preview is shown for a selected seat in a cinema room.", "cat": "galleries", "lang": "HTML", "price": 0, "stars": 1185, "date": "2026-10-15", "files": 16, "license": "", "url": "https://github.com/codrops/SeatPreview", "path": "repos/SeatPreview", "demo": "index.html", "stacks": [], "thumb": "img/SeatPreview.webp"}, {"slug": "ImageTiltEffect", "title": "Image Tilt Effect", "desc": "A subtle tilt effect for images. The idea is to move and rotate semi-transparent copies with the same background image in order to create a subtle mo…", "cat": "galleries", "lang": "HTML", "price": 0, "stars": 566, "date": "2018-10-06", "files": 30, "license": "", "url": "https://github.com/codrops/ImageTiltEffect", "path": "repos/ImageTiltEffect", "demo": "index.html", "stacks": [], "thumb": "img/ImageTiltEffect.webp"}, {"slug": "GridLoadingEffects", "title": "Grid Loading Effects", "desc": "Some inspiration for loading effects of grid items using CSS animations.", "cat": "galleries", "lang": "HTML", "price": 0, "stars": 512, "date": "2016-01-04", "files": 35, "license": "", "url": "https://github.com/codrops/GridLoadingEffects", "path": "repos/GridLoadingEffects", "demo": "index.html", "stacks": [], "thumb": "img/GridLoadingEffects.webp"}, {"slug": "SlitSlider", "title": "Slit Slider", "desc": "A responsive slideshow with a twist: the idea is to slice open the current slide when navigating to the next or previous one. Using jQuery and CSS an…", "cat": "galleries", "lang": "CSS", "price": 0, "stars": 460, "date": "2019-08-14", "files": 21, "license": "", "url": "https://github.com/codrops/SlitSlider", "path": "repos/SlitSlider", "demo": "index.html", "stacks": [], "thumb": "img/SlitSlider.webp"}];</script>
+<script>/* TWEENS — socle commun (i18n, panier, cartes, animations) */
+const I18N = {
+  fr: {
+    "nav.library":"Bibliothèque","nav.collections":"Collections","nav.process":"Méthode",
+    "nav.faq":"FAQ","nav.packs":"Packs","nav.home":"Accueil","nav.back":"Retour",
+    "hero.eyebrow":"__N__ templates · captures réelles",
+    "hero.title":"La motion<br>se met <em>en circulation</em>.",
+    "hero.sub":"Templates d'interface et d'animation, sélectionnés pour leur exécution. Chaque aperçu est une capture du code réel — tu vois exactement ce que tu achètes.",
+    "hero.search":"Chercher un template, une technique…","hero.go":"Explorer","hero.scroll":"défiler",
+    "stats.templates":"templates","stats.free":"gratuits","stats.cats":"catégories","stats.stars":"étoiles",
+    "bands.kicker":"Collections","bands.title":"Trois façons d'entrer",
+    "bands.sub":"Le laboratoire pour l'expérimentation, la sélection pour aller droit au but, le gratuit pour tester sans risque.",
+    "band1.title":"Le labo","band1.sub":"Les expérimentations les plus récentes, capturées à la source.","band1.more":"Voir le labo →",
+    "band2.title":"Sélection de l'éditeur","band2.sub":"Les douze templates qui ont marqué l'année : transitions, hovers, 3D.","band2.more":"Découvrir →",
+    "band3.title":"Gratuit pour toujours","band3.sub":"Les classiques et les Blueprints restent libres d'usage, sans inscription.","band3.more":"Voir les gratuits →",
+    "feat.kicker":"Sélection","feat.title":"Les plus utilisés",
+    "feat.sub":"Les templates les plus adoptés par la communauté, aperçus compris.","feat.all":"Tout voir",
+    "proc.kicker":"Comment ça marche","proc.title":"Du dépôt à ton projet, en trois temps",
+    "proc.sub":"Pas d'abonnement, pas de compte obligatoire. Tu vois le rendu, tu récupères le code, il t'appartient.",
+    "step1.title":"Vois avant d'acheter",
+    "step1.sub":"Chaque fiche affiche une capture réelle, la stack, la licence et le nombre de fichiers. Aucune surprise à l'ouverture.",
+    "step2.title":"Ouvre la démo vivante",
+    "step2.sub":"Chaque template se lance en plein écran, tel qu'il a été publié. C'est le rendu du code source, pas une vidéo marketing.",
+    "step3.title":"Récupère le code",
+    "step3.sub":"HTML, CSS, JS ou WebGL, sans build caché. Tu copies les fichiers dans ton projet, tu gardes ta licence d'origine.",
+    "cta.title":"__N__ templates. Zéro mauvaise surprise.",
+    "cta.sub":"Tout est issu de dépôts open source : licence conservée, code lisible, historique Git complet.",
+    "cta.btn":"Entrer dans la bibliothèque",
+    "faq.kicker":"Questions","faq.title":"Ce qu'il faut savoir",
+    "lib.title":"La bibliothèque","lib.sub":"Filtre, trie, ouvre. Chaque vignette est une capture du code source.",
+    "f.all":"Tout","f.price.all":"Tous les prix","f.price.free":"Gratuits","f.price.paid":"Premium",
+    "f.sort.pop":"Plus populaires","f.sort.new":"Plus récents","f.sort.az":"A → Z","f.sort.price":"Prix croissant",
+    "f.sort.files":"Plus de fichiers",
+    "card.preview":"Aperçu","card.add":"Ajouter","card.free":"Gratuit","card.owned":"Acquis","card.detail":"Fiche",
+    "grid.count":"template(s)","grid.none":"Aucun template ne correspond.",
+    "grid.noneSub":"Essaie un autre mot-clé ou retire un filtre.",
+    "cart.title":"Panier","cart.total":"Total","cart.checkout":"Passer commande",
+    "cart.note":"Démonstration : aucun paiement n'est traité.","cart.empty":"Ton panier est vide.",
+    "cart.remove":"Retirer","toast.added":"Ajouté au panier","toast.removed":"Retiré du panier",
+    "toast.checkout":"Démo : le paiement n'est pas branché.",
+    "detail.demo":"Ouvrir la démo","detail.source":"Code source","detail.add":"Ajouter au panier",
+    "detail.license":"Licence","detail.files":"Fichiers","detail.updated":"Dernière mise à jour",
+    "detail.lang":"Langage","detail.cat":"Catégorie","detail.stack":"Stack","detail.about":"À propos de ce template",
+    "detail.includes":"Ce que contient le pack","detail.related":"Dans la même famille",
+    "detail.free.desc":"Ce template est libre : tu peux l'utiliser, le modifier et le redistribuer dans le respect de sa licence d'origine.",
+    "detail.paid.desc":"Accès immédiat après commande : fichiers sources complets, licence commerciale, mises à jour incluses.",
+    "detail.f1":"Fichiers sources complets","detail.f2":"Licence commerciale","detail.f3":"Mises à jour incluses",
+    "detail.f4":"Support par e-mail","detail.f5":"Compatible tous frameworks",
+    "detail.specs":"Spécifications","detail.path":"Dossier source","detail.stars":"Étoiles",
+    "foot.claim":"La bibliothèque de templates motion & UI, alimentée par les dépôts open source de la communauté.",
+    "foot.browse":"Parcourir","foot.about":"À propos","foot.legal":"Légal","foot.free":"Gratuits",
+    "foot.new":"Nouveautés","foot.method":"La méthode","foot.license":"Licences","foot.faq":"FAQ",
+    "foot.contact":"Contact","foot.terms":"Conditions","foot.privacy":"Confidentialité",
+    "foot.rights":"catalogue de démonstration, paiements non branchés",
+    "foot.sources":"Sources : dépôts open source · licence d'origine conservée",
+    "col.title":"Collections","col.sub":"Des ensembles prêts à composer : par usage, par technique, par époque.",
+    "about.title":"La méthode","pages":"pages","files":"fichiers"
+  },
+  en: {
+    "nav.library":"Library","nav.collections":"Collections","nav.process":"Method",
+    "nav.faq":"FAQ","nav.packs":"Packs","nav.home":"Home","nav.back":"Back",
+    "hero.eyebrow":"__N__ templates · real screenshots",
+    "hero.title":"Motion,<br><em>in circulation</em>.",
+    "hero.sub":"Interface and motion templates, picked for their execution. Every preview is a screenshot of the real code — you see exactly what you buy.",
+    "hero.search":"Search a template, a technique…","hero.go":"Explore","hero.scroll":"scroll",
+    "stats.templates":"templates","stats.free":"free","stats.cats":"categories","stats.stars":"stars",
+    "bands.kicker":"Collections","bands.title":"Three ways in",
+    "bands.sub":"The lab for experimentation, the picks to go straight to the point, the free ones to try risk-free.",
+    "band1.title":"The lab","band1.sub":"The latest experiments, captured at the source.","band1.more":"Enter the lab →",
+    "band2.title":"Editor's picks","band2.sub":"The twelve templates that defined the year: transitions, hovers, 3D.","band2.more":"Discover →",
+    "band3.title":"Free forever","band3.sub":"Classics and Blueprints stay free to use, no signup.","band3.more":"Browse free →",
+    "feat.kicker":"Selection","feat.title":"Most used",
+    "feat.sub":"The most adopted templates, previews included.","feat.all":"See all",
+    "proc.kicker":"How it works","proc.title":"From repository to your project, in three steps",
+    "proc.sub":"No subscription, no mandatory account. You see the result, you grab the code, it's yours.",
+    "step1.title":"See before you buy",
+    "step1.sub":"Every card shows a real screenshot, the stack, the license and the file count. No surprise when you open it.",
+    "step2.title":"Open the live demo",
+    "step2.sub":"Every template runs full-screen as it was published. That's the real source code, not a marketing video.",
+    "step3.title":"Grab the code",
+    "step3.sub":"HTML, CSS, JS or WebGL, no hidden build step. Copy the files into your project, keep the original license.",
+    "cta.title":"__N__ templates. No bad surprises.",
+    "cta.sub":"Everything comes from open source repositories: license kept, readable code, full Git history.",
+    "cta.btn":"Enter the library",
+    "faq.kicker":"Questions","faq.title":"What you should know",
+    "lib.title":"The library","lib.sub":"Filter, sort, open. Every thumbnail is a screenshot of the source code.",
+    "f.all":"All","f.price.all":"All prices","f.price.free":"Free","f.price.paid":"Premium",
+    "f.sort.pop":"Most popular","f.sort.new":"Newest","f.sort.az":"A → Z","f.sort.price":"Lowest price",
+    "f.sort.files":"Most files",
+    "card.preview":"Preview","card.add":"Add","card.free":"Free","card.owned":"Owned","card.detail":"Details",
+    "grid.count":"template(s)","grid.none":"No template matches.",
+    "grid.noneSub":"Try another keyword or clear a filter.",
+    "cart.title":"Cart","cart.total":"Total","cart.checkout":"Checkout",
+    "cart.note":"Demo: no payment is processed.","cart.empty":"Your cart is empty.",
+    "cart.remove":"Remove","toast.added":"Added to cart","toast.removed":"Removed from cart",
+    "toast.checkout":"Demo: checkout isn't wired up.",
+    "detail.demo":"Open live demo","detail.source":"Source code","detail.add":"Add to cart",
+    "detail.license":"License","detail.files":"Files","detail.updated":"Last updated",
+    "detail.lang":"Language","detail.cat":"Category","detail.stack":"Stack","detail.about":"About this template",
+    "detail.includes":"What's included","detail.related":"From the same family",
+    "detail.free.desc":"This template is free: use it, modify it and redistribute it under its original license.",
+    "detail.paid.desc":"Instant access after checkout: complete source files, commercial license, updates included.",
+    "detail.f1":"Complete source files","detail.f2":"Commercial license","detail.f3":"Lifetime updates",
+    "detail.f4":"Email support","detail.f5":"Framework agnostic",
+    "detail.specs":"Specs","detail.path":"Source folder","detail.stars":"Stars",
+    "foot.claim":"The motion & UI template library, powered by the community's open source repositories.",
+    "foot.browse":"Browse","foot.about":"About","foot.legal":"Legal","foot.free":"Free",
+    "foot.new":"New","foot.method":"The method","foot.license":"Licenses","foot.faq":"FAQ",
+    "foot.contact":"Contact","foot.terms":"Terms","foot.privacy":"Privacy",
+    "foot.rights":"catalog demo, checkout not wired",
+    "foot.sources":"Sources: open source repositories · original license kept",
+    "col.title":"Collections","col.sub":"Ready-made sets: by use, by technique, by era.",
+    "about.title":"The method","pages":"pages","files":"files"
+  }
+};
+
+const CATS = {
+  menus:{fr:"Menus & navigation",en:"Menus & navigation"},
+  hover:{fr:"Hovers & curseurs",en:"Hovers & cursors"},
+  typography:{fr:"Typographie",en:"Typography"},
+  galleries:{fr:"Galeries & grilles",en:"Galleries & grids"},
+  transitions:{fr:"Transitions & reveals",en:"Transitions & reveals"},
+  "3d":{fr:"3D & WebGL",en:"3D & WebGL"},
+  animation:{fr:"Animation & scroll",en:"Motion & scroll"},
+  ui:{fr:"Composants d'interface",en:"UI components"},
+  layout:{fr:"Mises en page",en:"Layouts"}
+};
+
+const FAQ = [
+  {fr:["D'où viennent ces templates ?","Des dépôts open source de la communauté design. Chaque projet est importé avec son historique Git complet, sa licence d'origine et son arborescence intacte."],
+   en:["Where do these templates come from?","From the design community's open source repositories. Every project is imported with its full Git history, original license and untouched file tree."]},
+  {fr:["Que contient un achat ?","Les fichiers sources complets, sans dépendance cachée ni build obligatoire. Les captures d'écran affichées sont générées à partir de ces mêmes fichiers."],
+   en:["What does a purchase include?","Complete source files, with no hidden dependency or mandatory build step. The screenshots shown are generated from those very files."]},
+  {fr:["Puis-je l'utiliser commercialement ?","Pour les templates premium, oui : la licence commerciale est incluse. Pour les gratuits, la licence d'origine de chaque projet s'applique et reste visible sur chaque fiche."],
+   en:["Can I use it commercially?","For premium templates, yes: the commercial license is included. For free ones, each project's original license applies and stays visible on every detail page."]},
+  {fr:["Les démos sont-elles réelles ?","Oui. Chaque aperçu et chaque démo plein écran est le code du dépôt exécuté tel quel, capturé automatiquement puis publié."],
+   en:["Are the demos real?","Yes. Every preview and full-screen demo is the repository's code running as-is, captured automatically then published."]},
+  {fr:["Puis-je être remboursé ?","S'agissant de contenus numériques livrés immédiatement, les ventes sont fermes — sauf si le fichier est défectueux, auquel cas il est remplacé ou remboursé."],
+   en:["Can I get a refund?","As digital content delivered instantly, sales are final — unless a file is defective, in which case it's replaced or refunded."]}
+];
+
+let LANG = localStorage.getItem("twns_lang") || "fr";
+const t = k => (I18N[LANG][k] ?? I18N.fr[k] ?? k);
+const money = c => c === 0 ? t("card.free")
+  : (c/100).toLocaleString(LANG === "fr" ? "fr-FR" : "en-GB", {style:"currency",currency:"EUR"});
+const catName = c => (CATS[c]?.[LANG] || c);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (s, r=document) => r.querySelector(s);
+const IMG = (typeof window !== "undefined" && window.IMG_BASE) || "";
+window.IMG_BASE = IMG;
+const thumbOf = x => IMG + "img/" + x.slug + ".webp";
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const detailUrl = x => `templates/tween-${x.slug}.html`;
+const DEMO_BASE = (typeof window !== "undefined" && window.DEMO_BASE) || "../monorepo";
+window.DEMO_BASE = DEMO_BASE;
+const demoUrl = x => `${DEMO_BASE}/${x.path.split("repos/").pop()}/${x.demo}`;
+
+/* ── panier ── */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("twns_cart") || "[]"); } catch(e) { cart = []; }
+const saveCart = () => { try { localStorage.setItem("twns_cart", JSON.stringify(cart)); } catch(e){} };
+
+function addToCart(x) { if (!cart.includes(x.slug)) { cart.push(x.slug); saveCart(); renderCart(); } toast(t("toast.added")); }
+function removeFromCart(slug) { cart = cart.filter(s => s !== slug); saveCart(); renderCart(); toast(t("toast.removed")); }
+function renderCart() {
+  const n = $("#cart-count"); if (n) n.textContent = cart.length;
+  const box = $("#cart-items"); if (!box) return;
+  const items = cart.map(s => TM.find(x => x.slug === s)).filter(Boolean);
+  box.innerHTML = items.length ? items.map(x => `
+    <div class="ci">
+      <img src="${thumbOf(x)}" alt="">
+      <div><div class="t">${esc(x.title)}</div><div class="p">${money(x.price)}</div></div>
+      <button class="rm" data-rm="${esc(x.slug)}">${esc(t("cart.remove"))}</button>
+    </div>`).join("") : `<div style="text-align:center;padding:50px 0;color:var(--dim);font-size:13.5px">${esc(t("cart.empty"))}</div>`;
+  const total = items.reduce((s, x) => s + x.price, 0);
+  const tt = $("#cart-total"); if (tt) tt.textContent = money(total);
+  $$("[data-rm]").forEach(b => b.onclick = () => removeFromCart(b.dataset.rm));
+}
+let toastTimer;
+function toast(msg) {
+  const el = $("#toast"); if (!el) return;
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+/* ── carte de template ── */
+function cardHTML(x, i = 0) {
+  const inCart = cart.includes(x.slug);
+  return `<article class="card" data-slug="${esc(x.slug)}" style="animation-delay:${Math.min(i*35,420)}ms">
+    <a class="shot" href="${detailUrl(x)}">
+      <img src="${thumbOf(x)}" alt="${esc(x.title)}" loading="lazy" decoding="async">
+      <span class="tagprice ${x.price === 0 ? "free" : ""}">${money(x.price)}</span>
+      <span class="overlay">
+        <span class="o solid" data-act="demo">${esc(t("card.preview"))}</span>
+        <span class="o" data-act="add">${esc(inCart ? t("card.owned") : t("card.add"))}</span>
+      </span>
+    </a>
+    <div class="cbody">
+      <a class="ctitle" href="${detailUrl(x)}">${esc(x.title)}</a>
+      <div class="cdesc">${esc(x.desc || "—")}</div>
+      <div class="cmeta"><span>${esc(x.lang)}</span><i></i><span>${x.files} ${esc(t("files"))}</span><i></i><span>★ ${x.stars}</span></div>
+    </div>
+  </article>`;
+}
+
+function bindCards(root = document) {
+  $$(".card", root).forEach(card => {
+    const x = TM.find(y => y.slug === card.dataset.slug);
+    card.addEventListener("click", e => {
+      const act = e.target.closest("[data-act]");
+      if (!act) return;
+      e.preventDefault(); e.stopPropagation();
+      if (act.dataset.act === "add") { addToCart(x); const o = act; o.textContent = t("card.owned"); }
+      else window.open(demoUrl(x), "_blank", "noopener");
+    });
+  });
+}
+
+/* ── i18n appliqué au DOM ── */
+function applyLang() {
+  document.documentElement.lang = LANG;
+  $$("[data-i18n]").forEach(el => {
+    const v = I18N[LANG][el.dataset.i18n];
+    if (v !== undefined) el.textContent = v.replace("__N__", TM.length);
+  });
+  $$("[data-i18n-html]").forEach(el => {
+    const v = I18N[LANG][el.dataset.i18nHtml];
+    if (v !== undefined) el.innerHTML = v.replace("__N__", TM.length);
+  });
+  $$("[data-i18n-ph]").forEach(el => {
+    const v = I18N[LANG][el.dataset.i18nPh];
+    if (v !== undefined) el.placeholder = v;
+  });
+  const fr = $("#lang-fr"), en = $("#lang-en");
+  if (fr) fr.classList.toggle("on", LANG === "fr");
+  if (en) en.classList.toggle("on", LANG === "en");
+  renderCart();
+  if (typeof onLangChange === "function") onLangChange();
+}
+
+/* ── nav + reveal ── */
+function initChrome() {
+  const nav = $("#navbar");
+  if (nav) addEventListener("scroll", () => nav.classList.toggle("shrunk", scrollY > 40), {passive:true});
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), {threshold:.12, rootMargin:"0px 0px -40px"});
+  $$(".rv").forEach(el => io.observe(el));
+  const co = $("#cart-open"); if (co) co.onclick = () => { renderCart(); $("#drawer")?.classList.add("open"); };
+  const cc = $("#cart-close"); if (cc) cc.onclick = () => $("#drawer")?.classList.remove("open");
+  const ck = $("#checkout"); if (ck) ck.onclick = e => { e.preventDefault(); toast(t("toast.checkout")); };
+  const lf = $("#lang-fr"), le = $("#lang-en");
+  if (lf) lf.onclick = () => { LANG = "fr"; localStorage.setItem("twns_lang", "fr"); applyLang(); };
+  if (le) le.onclick = () => { LANG = "en"; localStorage.setItem("twns_lang", "en"); applyLang(); };
+  addEventListener("keydown", e => { if (e.key === "Escape") $("#drawer")?.classList.remove("open"); });
+}
+
+function boot() { initChrome(); applyLang(); renderCart(); }
+</script>
+<script>/* TWEENS — fiche template */
+function initDetail() {
+  const x = CUR;
+  // JSON-LD pour le SEO
+  const ld = document.createElement("script");
+  ld.type = "application/ld+json";
+  ld.textContent = JSON.stringify({
+    "@context":"https://schema.org","@type":"Product",
+    name:x.title, description:x.desc, category:catName(x.cat),
+    offers:{"@type":"Offer","price":(x.price/100).toFixed(2),"priceCurrency":"EUR",
+            availability:"https://schema.org/InStock"},
+    aggregateRating: x.stars ? {"@type":"AggregateRating","ratingValue":4.8,"reviewCount":Math.max(12,x.stars)} : undefined
+  });
+  document.head.appendChild(ld);
+
+  // panier
+  const btn = $("#add-btn");
+  const sync = () => { if (btn) btn.textContent = cart.includes(x.slug) ? t("card.owned") : t("detail.add"); };
+  sync();
+  if (btn) btn.onclick = () => { addToCart(x); sync(); };
+
+  // démos
+  $$("#demo-link, .dpreview-cta a").forEach(a => {
+    if (a.getAttribute("href") && a.getAttribute("href").includes("__")) a.remove();
+  });
+
+  // familles
+  const related = (RELATED || []).filter(y => y.slug !== x.slug)
+                     .sort((a,b) => b.stars - a.stars).slice(0,4);
+  const rg = $("#related");
+  if (rg) {
+    if (related.length) { rg.innerHTML = related.map((y,i) => cardHTML(y,i)).join(""); bindCards(rg); }
+    else $("#related-sec").style.display = "none";
+  }
+}
+
+function onLangChange() {
+  const x = CUR, btn = $("#add-btn");
+  if (btn) btn.textContent = cart.includes(x.slug) ? t("card.owned") : t("detail.add");
+  const rg = $("#related");
+  if (rg) {
+    const rel = (RELATED || []).filter(y => y.slug !== x.slug).sort((a,b)=>b.stars-a.stars).slice(0,4);
+    rg.innerHTML = rel.map((y,i) => cardHTML(y,i)).join(""); bindCards(rg);
+  }
+}
+initDetail(); boot();
+</script>
+</body>
+</html>

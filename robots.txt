@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tweens.vercel.app/sitemap.xml
