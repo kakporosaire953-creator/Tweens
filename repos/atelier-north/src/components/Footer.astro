@@ -1,0 +1,101 @@
+---
+import { Image } from "astro:assets";
+import arrow from "../assets/arrow.svg";
+---
+
+<footer class="footer">
+  <div class="l-wrapper footer__wrapper">
+    <div class="footer__top">
+      <div class="footer__contact">
+        <div class="footer__intro">
+          <p class="text-base">[CONTACT]</p>
+          <p class="text-base">
+            Thank you for taking the time to explore our studio. No matter how
+            small your project or inquiry may be, we'd love to hear from you.
+            Let's start with a conversation.
+          </p>
+        </div>
+        <a href="" class="anton footer__link">
+          <span class="text-wrapper">
+            <span class="footer__link-label footer__link-label--default"
+              >info@ateliernorth.com</span
+            >
+            <span class="footer__link-label footer__link-label--clone"
+              >info@ateliernorth.com</span
+            >
+          </span>
+          <span class="divider"></span>
+          <span class="text-wrapper">
+            <Image
+              src={arrow}
+              alt="Arrow"
+              class="footer__link-arrow footer__link-arrow--default"
+            />
+            <Image
+              src={arrow}
+              alt="Arrow"
+              class="footer__link-arrow footer__link-arrow--clone"
+            />
+          </span>
+        </a>
+        <div class="footer__address">
+          <p class="anton">OUR OFFICE</p>
+          <p class="anton">
+            2F, 3-12-8 Aoyama<br />
+            Minato-ku, Tokyo 107-0062, Japan
+          </p>
+        </div>
+      </div>
+      <h2 class="anton footer__title">
+        <span class="text-wrapper"> GET IN TOUCH </span>
+      </h2>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__meta">
+        <div class="footer__meta-item">
+          <p class="text-sm">
+            This is a Fictional studio site created for a <a href="https://tympanus.net/codrops/?p=123651"
+              >Codrops tutorial</a
+            >. All names, projects, and information are fictional.
+          </p>
+        </div>
+        <div class="footer__meta-item">
+          <a href="" class="text-sm slide-up">
+            <span class="text-wrapper">
+              <span>TERMS OF USE</span>
+              <span>TERMS OF USE</span>
+            </span>
+          </a>
+          <a href="" class="text-sm slide-up">
+            <span class="text-wrapper">
+              <span>PRIVACY POLICY</span>
+              <span>PRIVACY POLICY</span>
+            </span>
+          </a>
+        </div>
+        <div class="footer__meta-item">
+          <p class="text-sm">© 2026 ATELIER NORTH</p>
+          <p class="text-sm">
+            WEBSITE BY <a
+              class="slide-up"
+              href="https://kaiseisadatoki-v4.vercel.app"
+              target="_blank"
+            >
+              Kaisei Sadatoki
+            </a>
+          </p>
+        </div>
+        <div class="footer__meta-item">
+          <a href="" class="text-sm js-back-to-top slide-up">
+            <span class="text-wrapper">
+              <span>BACK TO TOP</span>
+              <span>BACK TO TOP</span>
+            </span>
+            <span>[↑]</span>
+          </a>
+        </div>
+      </div>
+      <div class="footer__pixel-transition js-footer-pixel"></div>
+    </div>
+  </div>
+</footer>
