@@ -10,6 +10,6 @@
       { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" } ] }
   ],
   "rewrites": [
-    { "source": "/tween-:slug", "destination": "/templates/tween-:slug.html" }
+    { "source": "/t/:slug", "destination": "/templates/:slug" }
   ]
 }
