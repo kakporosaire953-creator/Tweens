@@ -464,6 +464,16 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
   .card{opacity:1 !important;transform:none !important}
   .rv{opacity:1 !important;transform:none !important}
 }
+
+/* ── boutons génériques ─────────────────────────────────────── */
+.btn-solid{background:var(--ink);color:#fff;border-radius:11px;padding:13px 22px;
+  font-size:14px;font-weight:650;display:inline-flex;align-items:center;gap:8px;
+  transition:transform .18s,background .18s}
+.btn-solid:hover{background:#000;transform:translateY(-1px)}
+.btn-line{border:1px solid var(--line);background:rgba(255,255,255,.7);color:var(--ink);
+  border-radius:11px;padding:13px 22px;font-size:14px;font-weight:650;
+  display:inline-flex;align-items:center;gap:8px;transition:border-color .18s,transform .18s}
+.btn-line:hover{border-color:var(--ink);transform:translateY(-1px)}
 </style>
 </head>
 <body>
@@ -486,7 +496,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 
 <main class="errpage" id="main">
   <div class="wrap">
-    <div class="errcode" id="errcode" aria-hidden="true"></div>
+    <div class="errcode" id="errcode" aria-hidden="true"><svg class="dotmx" viewBox="0 0 264 110" width="264" height="110" fill="currentColor" aria-hidden="true" preserveAspectRatio="xMidYMid meet"><circle cx="47.5" cy="3.5" r="3.5"/><circle cx="58.5" cy="3.5" r="3.5"/><circle cx="124.5" cy="3.5" r="3.5"/><circle cx="135.5" cy="3.5" r="3.5"/><circle cx="223.5" cy="3.5" r="3.5"/><circle cx="36.5" cy="14.5" r="3.5"/><circle cx="47.5" cy="14.5" r="3.5"/><circle cx="58.5" cy="14.5" r="3.5"/><circle cx="102.5" cy="14.5" r="3.5"/><circle cx="113.5" cy="14.5" r="3.5"/><circle cx="124.5" cy="14.5" r="3.5"/><circle cx="135.5" cy="14.5" r="3.5"/><circle cx="146.5" cy="14.5" r="3.5"/><circle cx="201.5" cy="14.5" r="3.5"/><circle cx="212.5" cy="14.5" r="3.5"/><circle cx="223.5" cy="14.5" r="3.5"/><circle cx="234.5" cy="14.5" r="3.5"/><circle cx="36.5" cy="25.5" r="3.5"/><circle cx="47.5" cy="25.5" r="3.5"/><circle cx="58.5" cy="25.5" r="3.5"/><circle cx="102.5" cy="25.5" r="3.5"/><circle cx="113.5" cy="25.5" r="3.5"/><circle cx="146.5" cy="25.5" r="3.5"/><circle cx="157.5" cy="25.5" r="3.5"/><circle cx="201.5" cy="25.5" r="3.5"/><circle cx="212.5" cy="25.5" r="3.5"/><circle cx="223.5" cy="25.5" r="3.5"/><circle cx="234.5" cy="25.5" r="3.5"/><circle cx="25.5" cy="36.5" r="3.5"/><circle cx="36.5" cy="36.5" r="3.5"/><circle cx="47.5" cy="36.5" r="3.5"/><circle cx="58.5" cy="36.5" r="3.5"/><circle cx="102.5" cy="36.5" r="3.5"/><circle cx="113.5" cy="36.5" r="3.5"/><circle cx="146.5" cy="36.5" r="3.5"/><circle cx="157.5" cy="36.5" r="3.5"/><circle cx="190.5" cy="36.5" r="3.5"/><circle cx="201.5" cy="36.5" r="3.5"/><circle cx="212.5" cy="36.5" r="3.5"/><circle cx="223.5" cy="36.5" r="3.5"/><circle cx="234.5" cy="36.5" r="3.5"/><circle cx="14.5" cy="47.5" r="3.5"/><circle cx="25.5" cy="47.5" r="3.5"/><circle cx="47.5" cy="47.5" r="3.5"/><circle cx="58.5" cy="47.5" r="3.5"/><circle cx="91.5" cy="47.5" r="3.5"/><circle cx="102.5" cy="47.5" r="3.5"/><circle cx="113.5" cy="47.5" r="3.5"/><circle cx="146.5" cy="47.5" r="3.5"/><circle cx="157.5" cy="47.5" r="3.5"/><circle cx="179.5" cy="47.5" r="3.5"/><circle cx="190.5" cy="47.5" r="3.5"/><circle cx="212.5" cy="47.5" r="3.5"/><circle cx="223.5" cy="47.5" r="3.5"/><circle cx="234.5" cy="47.5" r="3.5"/><circle cx="14.5" cy="58.5" r="3.5"/><circle cx="25.5" cy="58.5" r="3.5"/><circle cx="36.5" cy="58.5" r="3.5"/><circle cx="47.5" cy="58.5" r="3.5"/><circle cx="58.5" cy="58.5" r="3.5"/><circle cx="69.5" cy="58.5" r="3.5"/><circle cx="102.5" cy="58.5" r="3.5"/><circle cx="113.5" cy="58.5" r="3.5"/><circle cx="146.5" cy="58.5" r="3.5"/><circle cx="157.5" cy="58.5" r="3.5"/><circle cx="179.5" cy="58.5" r="3.5"/><circle cx="190.5" cy="58.5" r="3.5"/><circle cx="201.5" cy="58.5" r="3.5"/><circle cx="212.5" cy="58.5" r="3.5"/><circle cx="223.5" cy="58.5" r="3.5"/><circle cx="234.5" cy="58.5" r="3.5"/><circle cx="14.5" cy="69.5" r="3.5"/><circle cx="25.5" cy="69.5" r="3.5"/><circle cx="36.5" cy="69.5" r="3.5"/><circle cx="47.5" cy="69.5" r="3.5"/><circle cx="58.5" cy="69.5" r="3.5"/><circle cx="69.5" cy="69.5" r="3.5"/><circle cx="80.5" cy="69.5" r="3.5"/><circle cx="102.5" cy="69.5" r="3.5"/><circle cx="113.5" cy="69.5" r="3.5"/><circle cx="146.5" cy="69.5" r="3.5"/><circle cx="157.5" cy="69.5" r="3.5"/><circle cx="179.5" cy="69.5" r="3.5"/><circle cx="190.5" cy="69.5" r="3.5"/><circle cx="201.5" cy="69.5" r="3.5"/><circle cx="212.5" cy="69.5" r="3.5"/><circle cx="223.5" cy="69.5" r="3.5"/><circle cx="234.5" cy="69.5" r="3.5"/><circle cx="245.5" cy="69.5" r="3.5"/><circle cx="47.5" cy="80.5" r="3.5"/><circle cx="58.5" cy="80.5" r="3.5"/><circle cx="102.5" cy="80.5" r="3.5"/><circle cx="113.5" cy="80.5" r="3.5"/><circle cx="124.5" cy="80.5" r="3.5"/><circle cx="135.5" cy="80.5" r="3.5"/><circle cx="146.5" cy="80.5" r="3.5"/><circle cx="212.5" cy="80.5" r="3.5"/><circle cx="223.5" cy="80.5" r="3.5"/><circle cx="234.5" cy="80.5" r="3.5"/><circle cx="58.5" cy="91.5" r="3.5"/><circle cx="124.5" cy="91.5" r="3.5"/><circle cx="135.5" cy="91.5" r="3.5"/><circle cx="223.5" cy="91.5" r="3.5"/></svg></div>
     <h1 class="errh1" data-i18n="err.title">Cette page s'est perdue.</h1>
     <p class="errsub" data-i18n="err.sub">L'adresse est peut-être erronée, ou le template a changé de nom. Voici par où continuer.</p>
     <div class="erractions">
@@ -779,30 +789,13 @@ function initChrome() {
 function boot() { initChrome(); applyLang(); renderCart(); }
 </script>
 <script>
-// 404 en dot-matrix, réutilise le générateur du wordmark
-(function(){
-  const el = document.getElementById('errcode');
-  if (el && typeof WORDMARK !== "undefined") {
-    // remplace les glyphes du wordmark par "404" via un SVG simple en points
-    el.innerHTML = '<svg viewBox="0 0 420 120" width="100%" height="120" aria-hidden="true">'
-      + [..."404"].map((c,i) => {
-          const x = i*140;
-          const pts = {
-            "4": [[20,10],[20,30],[20,50],[40,30],[60,10],[60,30],[60,50],[60,70],[60,90],[80,50],[100,30],[100,50]],
-            "0": [[20,10],[40,10],[60,10],[80,10],[100,10],[10,30],[110,30],[10,50],[110,50],[10,70],[110,70],[20,90],[40,90],[60,90],[80,90],[100,90]]
-          }[c] || [];
-          return pts.map(([px,py],k)=>`<circle cx="${x+px+18}" cy="${py+8}" r="5" fill="currentColor" opacity="${0.55+0.45*((k%3)/2)}"/>`).join("");
-        }).join('') + '</svg>';
-    el.style.color = 'var(--ink)';
-  }
-  // suggestions : les plus populaires
+// suggestions : les plus populaires
   const g = document.getElementById('errgrid');
   if (g && TM.length) {
     const picks = [...TM].sort((a,b)=>b.stars-a.stars).slice(0,4);
     g.innerHTML = picks.map((x,i)=>cardHTML(x,i)).join("");
     bindCards(g);
   }
-})();
 boot();
 </script>
 </body>
