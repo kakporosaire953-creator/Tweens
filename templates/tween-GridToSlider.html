@@ -8,7 +8,7 @@
 <meta property="og:title" content="Grid To Slider — TWEENS">
 <meta property="og:description" content="Some ideas for grid to slideshow switch animations using GSAP's Flip plugin.">
 <meta property="og:type" content="article">
-<link rel="canonical" href="https://tweens.vercel.app/tween-GridToSlider">
+<link rel="canonical" href="https://tweens-io.vercel.app/templates/tween-GridToSlider.html">
 <style>/* ─────────────────────────────────────────────────────────────
    TWEENS — design system
    Fusion : éditorial Codrops (cartes, grille, métadonnées)
@@ -463,7 +463,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
       <div class="dleft">
         <div class="dshot"><img src="../img/GridToSlider.webp" alt="Grid To Slider"></div>
         <div class="dpreview-cta">
-          <a class="btn-accent" href="https://kakporosaire953-creator.github.io/Tweens/repos/GridToSlider/index.html" target="_blank" rel="noopener" id="demo-link"
+          <a class="btn-accent" href="/repos/GridToSlider/" target="_blank" rel="noopener" id="demo-link"
              data-i18n="detail.demo">Ouvrir la démo</a>
           <a class="ghostbtn" href="https://github.com/codrops/GridToSlider" target="_blank" rel="noopener" data-i18n="detail.source">Code source</a>
         </div>
@@ -506,7 +506,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
           <div class="buyprice"><b>12,00 €</b><s>19,20 €</s></div>
           <p class="buydesc">Some ideas for grid to slideshow switch animations using GSAP's Flip plugin.</p>
           <button class="btn-accent" id="add-btn" style="width:100%" data-i18n="detail.add">Ajouter au panier</button>
-          <a class="ghostbtn" href="https://kakporosaire953-creator.github.io/Tweens/repos/GridToSlider/index.html" target="_blank" rel="noopener" data-i18n="detail.demo"
+          <a class="ghostbtn" href="/repos/GridToSlider/" target="_blank" rel="noopener" data-i18n="detail.demo"
              style="width:100%;text-align:center;display:block">Ouvrir la démo</a>
           <div class="buynote" data-i18n="buy.note">Paiement sécurisé · accès immédiat · licence incluse</div>
         </div>
@@ -551,7 +551,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 </aside>
 <div class="toast" id="toast"></div>
 
-<script>window.DEMO_BASE = "https://kakporosaire953-creator.github.io/Tweens/repos";window.IMG_BASE = "../";const TM = [];</script>
+<script>window.DEMO_BASE = "/repos";window.IMG_BASE = "../";const TM = [];</script>
 <script>const CUR = {"slug": "GridToSlider", "title": "Grid To Slider", "desc": "Some ideas for grid to slideshow switch animations using GSAP's Flip plugin.", "cat": "galleries", "lang": "JavaScript", "price": 1200, "stars": 51, "date": "2023-05-04", "files": 30, "license": "MIT", "url": "https://github.com/codrops/GridToSlider", "path": "repos/GridToSlider", "demo": "index.html", "stacks": [], "thumb": "img/GridToSlider.webp"};const RELATED=[{"slug": "SeatPreview", "title": "Seat Preview", "desc": "An experimental demo where a 3D perspective preview is shown for a selected seat in a cinema room.", "cat": "galleries", "lang": "HTML", "price": 0, "stars": 1185, "date": "2026-10-15", "files": 16, "license": "", "url": "https://github.com/codrops/SeatPreview", "path": "repos/SeatPreview", "demo": "index.html", "stacks": [], "thumb": "img/SeatPreview.webp"}, {"slug": "ImageTiltEffect", "title": "Image Tilt Effect", "desc": "A subtle tilt effect for images. The idea is to move and rotate semi-transparent copies with the same background image in order to create a subtle mo…", "cat": "galleries", "lang": "HTML", "price": 0, "stars": 566, "date": "2018-10-06", "files": 30, "license": "", "url": "https://github.com/codrops/ImageTiltEffect", "path": "repos/ImageTiltEffect", "demo": "index.html", "stacks": [], "thumb": "img/ImageTiltEffect.webp"}, {"slug": "GridLoadingEffects", "title": "Grid Loading Effects", "desc": "Some inspiration for loading effects of grid items using CSS animations.", "cat": "galleries", "lang": "HTML", "price": 0, "stars": 512, "date": "2016-01-04", "files": 35, "license": "", "url": "https://github.com/codrops/GridLoadingEffects", "path": "repos/GridLoadingEffects", "demo": "index.html", "stacks": [], "thumb": "img/GridLoadingEffects.webp"}, {"slug": "SlitSlider", "title": "Slit Slider", "desc": "A responsive slideshow with a twist: the idea is to slice open the current slide when navigating to the next or previous one. Using jQuery and CSS an…", "cat": "galleries", "lang": "CSS", "price": 0, "stars": 460, "date": "2019-08-14", "files": 21, "license": "", "url": "https://github.com/codrops/SlitSlider", "path": "repos/SlitSlider", "demo": "index.html", "stacks": [], "thumb": "img/SlitSlider.webp"}];</script>
 <script>/* TWEENS — socle commun (i18n, panier, cartes, animations) */
 const I18N = {
@@ -708,7 +708,12 @@ const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const detailUrl = x => `templates/tween-${x.slug}.html`;
 const DEMO_BASE = (typeof window !== "undefined" && window.DEMO_BASE) || "../monorepo";
 window.DEMO_BASE = DEMO_BASE;
-const demoUrl = x => `${DEMO_BASE}/${x.path.split("repos/").pop()}/${x.demo}`;
+// On pointe TOUJOURS vers le dossier (jamais index.html) : les démos utilisent des
+// chemins relatifs (js/…, css/…, img/…) qui exigent une URL terminée par un slash.
+const demoUrl = x => {
+  const dir = x.demo.replace(/index\.html$/, "").replace(/\/?$/, "/");
+  return `${DEMO_BASE}/${x.path.split("repos/").pop()}/${dir}`;
+};
 
 /* ── panier ── */
 let cart = [];

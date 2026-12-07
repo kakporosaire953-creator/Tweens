@@ -8,7 +8,7 @@
 <meta property="og:title" content="Text Clip Scroll — TWEENS">
 <meta property="og:description" content="Experimental on-scroll typography effects using SVG clip-paths.">
 <meta property="og:type" content="article">
-<link rel="canonical" href="https://tweens.vercel.app/tween-TextClipScroll">
+<link rel="canonical" href="https://tweens-io.vercel.app/templates/tween-TextClipScroll.html">
 <style>/* ─────────────────────────────────────────────────────────────
    TWEENS — design system
    Fusion : éditorial Codrops (cartes, grille, métadonnées)
@@ -463,7 +463,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
       <div class="dleft">
         <div class="dshot"><img src="../img/TextClipScroll.webp" alt="Text Clip Scroll"></div>
         <div class="dpreview-cta">
-          <a class="btn-accent" href="https://kakporosaire953-creator.github.io/Tweens/repos/TextClipScroll/index.html" target="_blank" rel="noopener" id="demo-link"
+          <a class="btn-accent" href="/repos/TextClipScroll/" target="_blank" rel="noopener" id="demo-link"
              data-i18n="detail.demo">Ouvrir la démo</a>
           <a class="ghostbtn" href="https://github.com/codrops/TextClipScroll" target="_blank" rel="noopener" data-i18n="detail.source">Code source</a>
         </div>
@@ -506,7 +506,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
           <div class="buyprice"><b>18,00 €</b><s>28,80 €</s></div>
           <p class="buydesc">Experimental on-scroll typography effects using SVG clip-paths.</p>
           <button class="btn-accent" id="add-btn" style="width:100%" data-i18n="detail.add">Ajouter au panier</button>
-          <a class="ghostbtn" href="https://kakporosaire953-creator.github.io/Tweens/repos/TextClipScroll/index.html" target="_blank" rel="noopener" data-i18n="detail.demo"
+          <a class="ghostbtn" href="/repos/TextClipScroll/" target="_blank" rel="noopener" data-i18n="detail.demo"
              style="width:100%;text-align:center;display:block">Ouvrir la démo</a>
           <div class="buynote" data-i18n="buy.note">Paiement sécurisé · accès immédiat · licence incluse</div>
         </div>
@@ -551,7 +551,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 </aside>
 <div class="toast" id="toast"></div>
 
-<script>window.DEMO_BASE = "https://kakporosaire953-creator.github.io/Tweens/repos";window.IMG_BASE = "../";const TM = [];</script>
+<script>window.DEMO_BASE = "/repos";window.IMG_BASE = "../";const TM = [];</script>
 <script>const CUR = {"slug": "TextClipScroll", "title": "Text Clip Scroll", "desc": "Experimental on-scroll typography effects using SVG clip-paths.", "cat": "typography", "lang": "HTML", "price": 1800, "stars": 74, "date": "2024-01-10", "files": 40, "license": "MIT", "url": "https://github.com/codrops/TextClipScroll", "path": "repos/TextClipScroll", "demo": "index.html", "stacks": [], "thumb": "img/TextClipScroll.webp"};const RELATED=[{"slug": "TextInputEffects", "title": "Text Input Effects", "desc": "Simple styles and effects for enhancing text input interactions.", "cat": "typography", "lang": "CSS", "price": 0, "stars": 951, "date": "2017-03-19", "files": 21, "license": "", "url": "https://github.com/codrops/TextInputEffects", "path": "repos/TextInputEffects", "demo": "index.html", "stacks": [], "thumb": "img/TextInputEffects.webp"}, {"slug": "DecorativeLetterAnimations", "title": "Decorative Letter Animations", "desc": "Some decorative shape and letter animations based on the Dribbble shot \"Us By Night\" by Animography.", "cat": "typography", "lang": "HTML", "price": 0, "stars": 332, "date": "2021-01-23", "files": 8, "license": "", "url": "https://github.com/codrops/DecorativeLetterAnimations", "path": "repos/DecorativeLetterAnimations", "demo": "index.html", "stacks": [], "thumb": "img/DecorativeLetterAnimations.webp"}, {"slug": "ScrollingLettersAnimation", "title": "Scrolling Letters Animation", "desc": "A switching title effect where a fixed element changes depending on the scroll position.", "cat": "typography", "lang": "HTML", "price": 2400, "stars": 229, "date": "2018-02-12", "files": 52, "license": "", "url": "https://github.com/codrops/ScrollingLettersAnimation", "path": "repos/ScrollingLettersAnimation", "demo": "index.html", "stacks": [], "thumb": "img/ScrollingLettersAnimation.webp"}, {"slug": "LetterInteractions", "title": "Letter Interactions", "desc": "Some inspiration for playful typographical effects and hover interactions on letters.", "cat": "typography", "lang": "HTML", "price": 2400, "stars": 222, "date": "2017-07-05", "files": 56, "license": "", "url": "https://github.com/codrops/LetterInteractions", "path": "repos/LetterInteractions", "demo": "index.html", "stacks": [], "thumb": "img/LetterInteractions.webp"}];</script>
 <script>/* TWEENS — socle commun (i18n, panier, cartes, animations) */
 const I18N = {
@@ -708,7 +708,12 @@ const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const detailUrl = x => `templates/tween-${x.slug}.html`;
 const DEMO_BASE = (typeof window !== "undefined" && window.DEMO_BASE) || "../monorepo";
 window.DEMO_BASE = DEMO_BASE;
-const demoUrl = x => `${DEMO_BASE}/${x.path.split("repos/").pop()}/${x.demo}`;
+// On pointe TOUJOURS vers le dossier (jamais index.html) : les démos utilisent des
+// chemins relatifs (js/…, css/…, img/…) qui exigent une URL terminée par un slash.
+const demoUrl = x => {
+  const dir = x.demo.replace(/index\.html$/, "").replace(/\/?$/, "/");
+  return `${DEMO_BASE}/${x.path.split("repos/").pop()}/${dir}`;
+};
 
 /* ── panier ── */
 let cart = [];

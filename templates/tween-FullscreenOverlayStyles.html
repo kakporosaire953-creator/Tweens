@@ -8,7 +8,7 @@
 <meta property="og:title" content="Fullscreen Overlay Styles — TWEENS">
 <meta property="og:description" content="Some simple and creative overlay styles and effects. From sliding the overlay into the viewport to using SVG morphing shapes, we explore some effects…">
 <meta property="og:type" content="article">
-<link rel="canonical" href="https://tweens.vercel.app/tween-FullscreenOverlayStyles">
+<link rel="canonical" href="https://tweens-io.vercel.app/templates/tween-FullscreenOverlayStyles.html">
 <style>/* ─────────────────────────────────────────────────────────────
    TWEENS — design system
    Fusion : éditorial Codrops (cartes, grille, métadonnées)
@@ -463,7 +463,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
       <div class="dleft">
         <div class="dshot"><img src="../img/FullscreenOverlayStyles.webp" alt="Fullscreen Overlay Styles"></div>
         <div class="dpreview-cta">
-          <a class="btn-accent" href="https://kakporosaire953-creator.github.io/Tweens/repos/FullscreenOverlayStyles/index.html" target="_blank" rel="noopener" id="demo-link"
+          <a class="btn-accent" href="/repos/FullscreenOverlayStyles/" target="_blank" rel="noopener" id="demo-link"
              data-i18n="detail.demo">Ouvrir la démo</a>
           <a class="ghostbtn" href="https://github.com/codrops/FullscreenOverlayStyles" target="_blank" rel="noopener" data-i18n="detail.source">Code source</a>
         </div>
@@ -506,7 +506,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
           <div class="buyprice"><b>Gratuit</b></div>
           <p class="buydesc">Some simple and creative overlay styles and effects. From sliding the overlay into the viewport to using SVG morphing shapes, we explore some effects…</p>
           <button class="btn-accent" id="add-btn" style="width:100%" data-i18n="detail.add">Ajouter au panier</button>
-          <a class="ghostbtn" href="https://kakporosaire953-creator.github.io/Tweens/repos/FullscreenOverlayStyles/index.html" target="_blank" rel="noopener" data-i18n="detail.demo"
+          <a class="ghostbtn" href="/repos/FullscreenOverlayStyles/" target="_blank" rel="noopener" data-i18n="detail.demo"
              style="width:100%;text-align:center;display:block">Ouvrir la démo</a>
           <div class="buynote" data-i18n="buy.note">Paiement sécurisé · accès immédiat · licence incluse</div>
         </div>
@@ -551,7 +551,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 </aside>
 <div class="toast" id="toast"></div>
 
-<script>window.DEMO_BASE = "https://kakporosaire953-creator.github.io/Tweens/repos";window.IMG_BASE = "../";const TM = [];</script>
+<script>window.DEMO_BASE = "/repos";window.IMG_BASE = "../";const TM = [];</script>
 <script>const CUR = {"slug": "FullscreenOverlayStyles", "title": "Fullscreen Overlay Styles", "desc": "Some simple and creative overlay styles and effects. From sliding the overlay into the viewport to using SVG morphing shapes, we explore some effects…", "cat": "layout", "lang": "CSS", "price": 0, "stars": 497, "date": "2014-02-06", "files": 39, "license": "", "url": "https://github.com/codrops/FullscreenOverlayStyles", "path": "repos/FullscreenOverlayStyles", "demo": "index.html", "stacks": [], "thumb": "img/FullscreenOverlayStyles.webp"};const RELATED=[{"slug": "BookBlock", "title": "Book Block", "desc": "A jQuery plugin that will create a booklet-like component that let's you navigate through its items by flipping the pages.", "cat": "layout", "lang": "HTML", "price": 0, "stars": 979, "date": "2017-05-28", "files": 72, "license": "", "url": "https://github.com/codrops/BookBlock", "path": "repos/BookBlock", "demo": "index.html", "stacks": [], "thumb": "img/BookBlock.webp"}, {"slug": "Calendario", "title": "Calendario", "desc": "A jQuery calendar plugin for creating flexible calendars.", "cat": "layout", "lang": "CSS", "price": 0, "stars": 690, "date": "2018-01-17", "files": 27, "license": "", "url": "https://github.com/codrops/Calendario", "path": "repos/Calendario", "demo": "index.html", "stacks": [], "thumb": "img/Calendario.webp"}, {"slug": "SelectInspiration", "title": "Select Inspiration", "desc": "Creative styles and ideas for custom select elements.", "cat": "layout", "lang": "CSS", "price": 0, "stars": 542, "date": "2017-08-22", "files": 44, "license": "", "url": "https://github.com/codrops/SelectInspiration", "path": "repos/SelectInspiration", "demo": "index.html", "stacks": [], "thumb": "img/SelectInspiration.webp"}, {"slug": "Blueprint-VerticalTimeline", "title": "Blueprint Vertical Timeline", "desc": "A responsive vertical timeline layout with icons and example media queries.", "cat": "layout", "lang": "CSS", "price": 0, "stars": 465, "date": "2014-04-14", "files": 23, "license": "", "url": "https://github.com/codrops/Blueprint-VerticalTimeline", "path": "repos/Blueprint-VerticalTimeline", "demo": "index.html", "stacks": [], "thumb": "img/Blueprint-VerticalTimeline.webp"}];</script>
 <script>/* TWEENS — socle commun (i18n, panier, cartes, animations) */
 const I18N = {
@@ -708,7 +708,12 @@ const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const detailUrl = x => `templates/tween-${x.slug}.html`;
 const DEMO_BASE = (typeof window !== "undefined" && window.DEMO_BASE) || "../monorepo";
 window.DEMO_BASE = DEMO_BASE;
-const demoUrl = x => `${DEMO_BASE}/${x.path.split("repos/").pop()}/${x.demo}`;
+// On pointe TOUJOURS vers le dossier (jamais index.html) : les démos utilisent des
+// chemins relatifs (js/…, css/…, img/…) qui exigent une URL terminée par un slash.
+const demoUrl = x => {
+  const dir = x.demo.replace(/index\.html$/, "").replace(/\/?$/, "/");
+  return `${DEMO_BASE}/${x.path.split("repos/").pop()}/${dir}`;
+};
 
 /* ── panier ── */
 let cart = [];

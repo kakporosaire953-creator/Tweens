@@ -8,7 +8,7 @@
 <meta property="og:title" content="Blueprint Vertical Icon Menu — TWEENS">
 <meta property="og:description" content="A fixed vertical icon menu that adjusts its size for smaller screens.">
 <meta property="og:type" content="article">
-<link rel="canonical" href="https://tweens.vercel.app/tween-Blueprint-VerticalIconMenu">
+<link rel="canonical" href="https://tweens-io.vercel.app/templates/tween-Blueprint-VerticalIconMenu.html">
 <style>/* ─────────────────────────────────────────────────────────────
    TWEENS — design system
    Fusion : éditorial Codrops (cartes, grille, métadonnées)
@@ -463,7 +463,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
       <div class="dleft">
         <div class="dshot"><img src="../img/Blueprint-VerticalIconMenu.webp" alt="Blueprint Vertical Icon Menu"></div>
         <div class="dpreview-cta">
-          <a class="btn-accent" href="https://kakporosaire953-creator.github.io/Tweens/repos/Blueprint-VerticalIconMenu/index.html" target="_blank" rel="noopener" id="demo-link"
+          <a class="btn-accent" href="/repos/Blueprint-VerticalIconMenu/" target="_blank" rel="noopener" id="demo-link"
              data-i18n="detail.demo">Ouvrir la démo</a>
           <a class="ghostbtn" href="https://github.com/codrops/Blueprint-VerticalIconMenu" target="_blank" rel="noopener" data-i18n="detail.source">Code source</a>
         </div>
@@ -506,7 +506,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
           <div class="buyprice"><b>Gratuit</b></div>
           <p class="buydesc">A fixed vertical icon menu that adjusts its size for smaller screens.</p>
           <button class="btn-accent" id="add-btn" style="width:100%" data-i18n="detail.add">Ajouter au panier</button>
-          <a class="ghostbtn" href="https://kakporosaire953-creator.github.io/Tweens/repos/Blueprint-VerticalIconMenu/index.html" target="_blank" rel="noopener" data-i18n="detail.demo"
+          <a class="ghostbtn" href="/repos/Blueprint-VerticalIconMenu/" target="_blank" rel="noopener" data-i18n="detail.demo"
              style="width:100%;text-align:center;display:block">Ouvrir la démo</a>
           <div class="buynote" data-i18n="buy.note">Paiement sécurisé · accès immédiat · licence incluse</div>
         </div>
@@ -551,7 +551,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 </aside>
 <div class="toast" id="toast"></div>
 
-<script>window.DEMO_BASE = "https://kakporosaire953-creator.github.io/Tweens/repos";window.IMG_BASE = "../";const TM = [];</script>
+<script>window.DEMO_BASE = "/repos";window.IMG_BASE = "../";const TM = [];</script>
 <script>const CUR = {"slug": "Blueprint-VerticalIconMenu", "title": "Blueprint Vertical Icon Menu", "desc": "A fixed vertical icon menu that adjusts its size for smaller screens.", "cat": "menus", "lang": "—", "price": 0, "stars": 60, "date": "2013-05-07", "files": 15, "license": "", "url": "https://github.com/codrops/Blueprint-VerticalIconMenu", "path": "repos/Blueprint-VerticalIconMenu", "demo": "index.html", "stacks": [], "thumb": "img/Blueprint-VerticalIconMenu.webp"};const RELATED=[{"slug": "SidebarTransitions", "title": "Sidebar Transitions", "desc": "Some inspiration for transition effects for off-canvas navigations.", "cat": "menus", "lang": "CSS", "price": 0, "stars": 1654, "date": "2024-08-05", "files": 24, "license": "", "url": "https://github.com/codrops/SidebarTransitions", "path": "repos/SidebarTransitions", "demo": "index.html", "stacks": [], "thumb": "img/SidebarTransitions.webp"}, {"slug": "LineMenuStyles", "title": "Line Menu Styles", "desc": "An open collection of menu styles that use the line as creative design element.", "cat": "menus", "lang": "CSS", "price": 0, "stars": 744, "date": "2018-03-16", "files": 23, "license": "", "url": "https://github.com/codrops/LineMenuStyles", "path": "repos/LineMenuStyles", "demo": "index.html", "stacks": [], "thumb": "img/LineMenuStyles.webp"}, {"slug": "MultiLevelPushMenu", "title": "Multi Level Push Menu", "desc": "An experimental push menu with multi-level functionality that allows endless nesting of navigation elements.", "cat": "menus", "lang": "JavaScript", "price": 0, "stars": 738, "date": "2017-05-08", "files": 24, "license": "", "url": "https://github.com/codrops/MultiLevelPushMenu", "path": "repos/MultiLevelPushMenu", "demo": "index.html", "stacks": [], "thumb": "img/MultiLevelPushMenu.webp"}, {"slug": "OffCanvasMenuEffects", "title": "Off Canvas Menu Effects", "desc": "Some inspiration for off-canvas menu effects and styles using CSS transitions and SVG path animations.", "cat": "menus", "lang": "CSS", "price": 0, "stars": 695, "date": "2015-05-06", "files": 40, "license": "", "url": "https://github.com/codrops/OffCanvasMenuEffects", "path": "repos/OffCanvasMenuEffects", "demo": "index.html", "stacks": [], "thumb": "img/OffCanvasMenuEffects.webp"}];</script>
 <script>/* TWEENS — socle commun (i18n, panier, cartes, animations) */
 const I18N = {
@@ -708,7 +708,12 @@ const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const detailUrl = x => `templates/tween-${x.slug}.html`;
 const DEMO_BASE = (typeof window !== "undefined" && window.DEMO_BASE) || "../monorepo";
 window.DEMO_BASE = DEMO_BASE;
-const demoUrl = x => `${DEMO_BASE}/${x.path.split("repos/").pop()}/${x.demo}`;
+// On pointe TOUJOURS vers le dossier (jamais index.html) : les démos utilisent des
+// chemins relatifs (js/…, css/…, img/…) qui exigent une URL terminée par un slash.
+const demoUrl = x => {
+  const dir = x.demo.replace(/index\.html$/, "").replace(/\/?$/, "/");
+  return `${DEMO_BASE}/${x.path.split("repos/").pop()}/${dir}`;
+};
 
 /* ── panier ── */
 let cart = [];
