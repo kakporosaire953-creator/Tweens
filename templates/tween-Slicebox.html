@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slicebox — TWEENS</title>
+<title>Slicebox — Mise en page — TWEENS</title>
 <meta name="description" content="Slicebox is a jQuery 3D image slider plugin that makes use of CSS 3D Transforms and provides a graceful fallback for older browsers that don't suppor…">
-<meta property="og:title" content="Slicebox — TWEENS">
+<meta property="og:title" content="Slicebox — Mise en page — TWEENS">
 <meta property="og:description" content="Slicebox is a jQuery 3D image slider plugin that makes use of CSS 3D Transforms and provides a graceful fallback for older browsers that don't suppor…">
 <meta property="og:type" content="article">
 <link rel="canonical" href="https://tweens-io.vercel.app/templates/tween-Slicebox.html">
@@ -14,6 +14,12 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://tweens-io.vercel.app/og.jpg">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#ecebe6">
+<meta name="author" content="TWEENS">
 <style>/* ─────────────────────────────────────────────────────────────
    TWEENS — design system
    Fusion : éditorial Codrops (cartes, grille, métadonnées)
@@ -435,10 +441,43 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
   .detail{padding-top:100px}
   .stickybar{top:62px}
 }
+
+/* ── page 404 ───────────────────────────────────────────────── */
+.errpage{padding:130px 0 60px;position:relative;z-index:5;min-height:78vh}
+.errcode{max-width:520px;margin-bottom:14px;opacity:.9}
+.errcode svg{display:block;height:auto;max-height:150px}
+.errh1{font-family:var(--mono);font-size:clamp(28px,4.4vw,54px);letter-spacing:-.045em;line-height:1.05;max-width:18ch}
+.errsub{color:var(--ink-2);font-size:16px;max-width:52ch;margin-top:16px;line-height:1.65}
+.erractions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.erractions .btn-solid,.erractions .btn-line{padding:13px 22px;border-radius:11px;font-size:14px;
+  font-weight:650;display:inline-flex;align-items:center}
+.errsuggest{margin-top:70px}
+.errsuggest .grid{margin-top:18px}
+
+/* ── accessibilité : skip link + focus visible + reduced motion ── */
+.skiplink{
+  position:fixed;top:-60px;left:16px;z-index:200;background:var(--ink);color:#fff;
+  padding:11px 18px;border-radius:0 0 10px 10px;font-size:13px;font-weight:650;
+  transition:top .18s ease;
+}
+.skiplink:focus{top:0}
+:focus-visible{outline:2.5px solid var(--orange);outline-offset:2px;border-radius:4px}
+.navpill a:focus-visible,.navpill button:focus-visible{outline-offset:3px}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .ticker-track{animation:none !important}
+  .card{opacity:1 !important;transform:none !important}
+  .rv{opacity:1 !important;transform:none !important}
+}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Slicebox — Mise en page", "description": "Slicebox is a jQuery 3D image slider plugin that makes use of CSS 3D Transforms and provides a graceful fallback for older browsers that don't suppor…", "image": "https://tweens-io.vercel.app/img/Slicebox.webp", "url": "https://tweens-io.vercel.app/templates/tween-Slicebox.html", "brand": {"@type": "Brand", "name": "TWEENS"}, "category": "Mise en page", "offers": {"@type": "Offer", "price": "0.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}}</script>
 </head>
 <body>
 <div class="dots"></div>
+<a class="skiplink" href="#main">Aller au contenu</a>
+
 
 <nav class="navbar" id="navbar">
   <div class="navpill">
@@ -451,7 +490,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <button class="item cart" id="cart-open">
+    <button class="item cart" id="cart-open" aria-label="Panier">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/>
         <path d="M6 6 5 3H2"/></svg><b id="cart-count">0</b></button>
@@ -461,7 +500,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
   </div>
 </nav>
 
-<main class="detail">
+<main class="detail" id="main">
   <div class="wrap">
     <div class="crumb">
       <a href="/">tweens</a><span>/</span>
@@ -472,7 +511,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 
     <div class="dgrid">
       <div class="dleft">
-        <div class="dshot"><img src="/img/Slicebox.webp" alt="Slicebox"></div>
+        <div class="dshot"><img src="/img/Slicebox.webp" alt="Aperçu du template Slicebox — capture réelle de la démo"></div>
         <div class="dpreview-cta">
           <a class="btn-accent" href="/repos/Slicebox/" target="_blank" rel="noopener" id="demo-link"
              data-i18n="detail.demo">Ouvrir la démo</a>
@@ -511,7 +550,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
       <aside class="dright">
         <div class="buybox">
           <div class="buyhead">
-            <div class="buytitle">Slicebox</div>
+            <h1 class="buytitle" title="Slicebox — Mise en page">Slicebox</h1>
             <div class="buymeta">JavaScript · 24 <span data-i18n="files">fichiers</span></div>
           </div>
           <div class="buyprice"><b>Gratuit</b></div>
@@ -551,7 +590,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 
 <aside class="drawer" id="drawer">
   <div class="dh"><span data-i18n="cart.title">Panier</span>
-    <button id="cart-close"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button id="cart-close" aria-label="Fermer le panier"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="di" id="cart-items"></div>
   <div class="df">
@@ -759,7 +798,8 @@ function cardHTML(x, i = 0) {
   const inCart = cart.includes(x.slug);
   return `<article class="card" data-slug="${esc(x.slug)}" style="animation-delay:${Math.min(i*35,420)}ms">
     <a class="shot" href="${detailUrl(x)}">
-      <img src="${thumbOf(x)}" alt="${esc(x.title)}" loading="lazy" decoding="async">
+      <img src="${thumbOf(x)}" alt="${esc(x.title)}" loading="lazy" decoding="async"
+           onerror="this.onerror=null;this.src='/demo-fallback.jpg'">
       <span class="tagprice ${x.price === 0 ? "free" : ""}">${money(x.price)}</span>
       <span class="overlay">
         <span class="o solid" data-act="demo">${esc(t("card.preview"))}</span>
