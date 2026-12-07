@@ -434,12 +434,12 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 
 <nav class="navbar" id="navbar">
   <div class="navpill">
-    <a class="brand" href="index.html">
+    <a class="brand" href="/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
         <path d="M3 17c3.5 0 5-10 9-10s5.5 10 9 10"/></svg>twns</a>
-    <a href="library.html" data-i18n="nav.library">Bibliothèque</a>
-    <a href="collections.html" class="hide-m" data-i18n="nav.collections">Collections</a>
-    <a href="about.html" class="hide-m" data-i18n="foot.method">La méthode</a>
+    <a href="/library/" data-i18n="nav.library">Bibliothèque</a>
+    <a href="/collections/" class="hide-m" data-i18n="nav.collections">Collections</a>
+    <a href="/about/" class="hide-m" data-i18n="foot.method">La méthode</a>
     <button class="item cart" id="cart-open">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/>
@@ -453,15 +453,15 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 <main class="detail">
   <div class="wrap">
     <div class="crumb">
-      <a href="index.html">tweens</a><span>/</span>
-      <a href="library.html" data-i18n="nav.library">Bibliothèque</a><span>/</span>
+      <a href="/">tweens</a><span>/</span>
+      <a href="/library/" data-i18n="nav.library">Bibliothèque</a><span>/</span>
       <a href="../library.html?cat=animation" id="crumb-cat">Animation & scroll</a><span>/</span>
       <b>Rotating On Scroll Animations</b>
     </div>
 
     <div class="dgrid">
       <div class="dleft">
-        <div class="dshot"><img src="../img/RotatingOnScrollAnimations.webp" alt="Rotating On Scroll Animations"></div>
+        <div class="dshot"><img src="/img/RotatingOnScrollAnimations.webp" alt="Rotating On Scroll Animations"></div>
         <div class="dpreview-cta">
           <a class="btn-accent" href="/repos/RotatingOnScrollAnimations/" target="_blank" rel="noopener" id="demo-link"
              data-i18n="detail.demo">Ouvrir la démo</a>
@@ -533,7 +533,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
   <div class="wrap">
     <div class="fbot" style="border-top:0">
       <span>© 2026 TWEENS — <span data-i18n="foot.rights">catalogue de démonstration</span></span>
-      <a href="library.html" data-i18n="nav.library">Bibliothèque</a>
+      <a href="/library/" data-i18n="nav.library">Bibliothèque</a>
     </div>
   </div>
 </footer>
@@ -551,7 +551,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 </aside>
 <div class="toast" id="toast"></div>
 
-<script>window.DEMO_BASE = "/repos";window.IMG_BASE = "../";const TM = [];</script>
+<script>window.DEMO_BASE = "/repos";window.IMG_BASE = "/";const TM = [];</script>
 <script>const CUR = {"slug": "RotatingOnScrollAnimations", "title": "Rotating On Scroll Animations", "desc": "Some ideas for animating images in 3D while scrolling.", "cat": "animation", "lang": "JavaScript", "price": 1200, "stars": 50, "date": "2026-10-04", "files": 83, "license": "MIT", "url": "https://github.com/codrops/RotatingOnScrollAnimations", "path": "repos/RotatingOnScrollAnimations", "demo": "index.html", "stacks": [], "thumb": "img/RotatingOnScrollAnimations.webp"};const RELATED=[{"slug": "Animocons", "title": "Animocons", "desc": "Animated icons powered by the motion graphics library mo.js by Oleg Solomka. Inspiration comes from the Dribbble shot [\"Like Animation\"](https://drib…", "cat": "animation", "lang": "JavaScript", "price": 0, "stars": 1548, "date": "2024-08-05", "files": 24, "license": "", "url": "https://github.com/codrops/Animocons", "path": "repos/Animocons", "demo": "index.html", "stacks": [], "thumb": "img/Animocons.webp"}, {"slug": "AnimatedHeader", "title": "Animated Header", "desc": "A fixed header that will animate its size on scroll. The inner elements will also adjust their size with a transition.", "cat": "animation", "lang": "HTML", "price": 0, "stars": 437, "date": "2019-10-11", "files": 15, "license": "", "url": "https://github.com/codrops/AnimatedHeader", "path": "repos/AnimatedHeader", "demo": "index.html", "stacks": ["Node / JS"], "thumb": "img/AnimatedHeader.webp"}, {"slug": "TooltipAnimations", "title": "Tooltip Animations", "desc": "Some little ideas for bouncy and playful tooltip shapes and animations with SVG and anime.js. Among other styles, we use shape morphing and transform.", "cat": "animation", "lang": "JavaScript", "price": 0, "stars": 394, "date": "2017-05-31", "files": 12, "license": "", "url": "https://github.com/codrops/TooltipAnimations", "path": "repos/TooltipAnimations", "demo": "index.html", "stacks": [], "thumb": "img/TooltipAnimations.webp"}, {"slug": "GradientTopographyAnimation", "title": "Gradient Topography Animation", "desc": "Shape layers animation based on Polar Vector's work \"Gradient Topography\"", "cat": "animation", "lang": "HTML", "price": 0, "stars": 354, "date": "2018-01-24", "files": 9, "license": "", "url": "https://github.com/codrops/GradientTopographyAnimation", "path": "repos/GradientTopographyAnimation", "demo": "index.html", "stacks": [], "thumb": "img/GradientTopographyAnimation.webp"}];</script>
 <script>/* TWEENS — socle commun (i18n, panier, cartes, animations) */
 const I18N = {
@@ -701,11 +701,11 @@ const money = c => c === 0 ? t("card.free")
 const catName = c => (CATS[c]?.[LANG] || c);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = (s, r=document) => r.querySelector(s);
-const IMG = (typeof window !== "undefined" && window.IMG_BASE) || "";
+const IMG = (typeof window !== "undefined" && window.IMG_BASE) || "/";
 window.IMG_BASE = IMG;
-const thumbOf = x => IMG + "img/" + x.slug + ".webp";
+const thumbOf = x => IMG.replace(/\/?$/, "/") + "img/" + x.slug + ".webp";
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const detailUrl = x => `templates/tween-${x.slug}.html`;
+const detailUrl = x => `/templates/tween-${x.slug}.html`;
 const DEMO_BASE = (typeof window !== "undefined" && window.DEMO_BASE) || "../monorepo";
 window.DEMO_BASE = DEMO_BASE;
 // On pointe TOUJOURS vers le dossier (jamais index.html) : les démos utilisent des

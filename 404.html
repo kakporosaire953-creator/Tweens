@@ -434,16 +434,16 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 <!-- ───────── nav capsules ───────── -->
 <nav class="navbar" id="navbar">
   <div class="navpill">
-    <a class="brand" href="index.html">
+    <a class="brand" href="/">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
         <path d="M3 17c3.5 0 5-10 9-10s5.5 10 9 10"/></svg>
       twns
     </a>
-    <a href="index.html" class="hide-m" data-i18n="nav.library">Bibliothèque</a>
-    <a href="collections.html" class="hide-m" data-i18n="nav.collections">Collections</a>
+    <a href="/" class="hide-m" data-i18n="nav.library">Bibliothèque</a>
+    <a href="/collections/" class="hide-m" data-i18n="nav.collections">Collections</a>
     <a href="#process" class="hide-m" data-i18n="nav.process">Méthode</a>
     <a href="#faq" class="hide-m" data-i18n="nav.faq">FAQ</a>
-    <a href="collections.html" class="accent" data-i18n="nav.packs">Packs</a>
+    <a href="/collections/" class="accent" data-i18n="nav.packs">Packs</a>
     <button class="item cart" id="cart-open">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/>
@@ -504,7 +504,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
           <p data-i18n="band1.sub">Les expérimentations les plus récentes, capturées à la source.</p>
         </div>
         <div class="mosaic" id="mosaic"></div>
-        <a class="more" href="library.html?sort=new" data-i18n="band1.more">Voir le labo →</a>
+        <a class="more" href="/library/?sort=new" data-i18n="band1.more">Voir le labo →</a>
       </div>
       <div class="band violet rv" style="transition-delay:.08s">
         <div>
@@ -512,7 +512,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
           <p data-i18n="band2.sub">Les douze templates qui ont marqué l'année : transitions, hovers, 3D.</p>
         </div>
         <div class="mosaic" id="picks"></div>
-        <a class="more" href="library.html?sort=pop" data-i18n="band2.more">Découvrir →</a>
+        <a class="more" href="/library/?sort=pop" data-i18n="band2.more">Découvrir →</a>
       </div>
       <div class="band light rv" style="transition-delay:.16s">
         <div>
@@ -520,7 +520,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
           <p data-i18n="band3.sub">Les classiques et les Blueprints restent libres d'usage, sans inscription.</p>
         </div>
         <div class="pills"><i>MIT</i><i>CC0</i><i>BSD</i><i>∞</i><i>open source</i></div>
-        <a class="more" href="library.html?price=free" data-i18n="band3.more">Voir les gratuits →</a>
+        <a class="more" href="/library/?price=free" data-i18n="band3.more">Voir les gratuits →</a>
       </div>
     </div>
   </div>
@@ -535,7 +535,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
         <h2 class="sec-title" data-i18n="feat.title">Les plus utilisés</h2>
         <p class="sec-sub" data-i18n="feat.sub">Les templates les plus adoptés par la communauté, aperçus compris.</p>
       </div>
-      <a class="fpill" href="library.html" data-i18n="feat.all">Tout voir</a>
+      <a class="fpill" href="/library/" data-i18n="feat.all">Tout voir</a>
     </div>
     <div class="grid" id="featured-grid"></div>
   </div>
@@ -582,7 +582,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
         <h3 data-i18n="cta.title">276 templates. Zéro mauvaise surprise.</h3>
         <p data-i18n="cta.sub">Tout est issu de dépôts open source : licence conservée, code lisible, historique Git complet.</p>
       </div>
-      <a class="btn" href="library.html"><span data-i18n="cta.btn">Entrer dans la bibliothèque</span>
+      <a class="btn" href="/library/"><span data-i18n="cta.btn">Entrer dans la bibliothèque</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
           <path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
@@ -607,7 +607,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
   <div class="wrap">
     <div class="fgrid">
       <div>
-        <a class="brand" href="index.html" style="display:inline-flex;align-items:center;gap:8px;
+        <a class="brand" href="/" style="display:inline-flex;align-items:center;gap:8px;
            font-family:var(--mono);font-weight:700;font-size:16px;margin-bottom:12px">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <path d="M3 17c3.5 0 5-10 9-10s5.5 10 9 10"/></svg>tweens</a>
@@ -617,21 +617,21 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
       </div>
       <div>
         <h5 data-i18n="foot.browse">Parcourir</h5>
-        <a href="library.html" data-i18n="nav.library">Bibliothèque</a>
-        <a href="collections.html" data-i18n="nav.collections">Collections</a>
-        <a href="library.html?price=free" data-i18n="foot.free">Gratuits</a>
-        <a href="library.html?sort=new" data-i18n="foot.new">Nouveautés</a>
+        <a href="/library/" data-i18n="nav.library">Bibliothèque</a>
+        <a href="/collections/" data-i18n="nav.collections">Collections</a>
+        <a href="/library/?price=free" data-i18n="foot.free">Gratuits</a>
+        <a href="/library/?sort=new" data-i18n="foot.new">Nouveautés</a>
       </div>
       <div>
         <h5 data-i18n="foot.about">À propos</h5>
-        <a href="about.html" data-i18n="foot.method">La méthode</a>
-        <a href="about.html#license" data-i18n="foot.license">Licences</a>
-        <a href="about.html#faq" data-i18n="foot.faq">FAQ</a>
+        <a href="/about/" data-i18n="foot.method">La méthode</a>
+        <a href="/about/#license" data-i18n="foot.license">Licences</a>
+        <a href="/about/#faq" data-i18n="foot.faq">FAQ</a>
       </div>
       <div>
         <h5 data-i18n="foot.legal">Légal</h5>
-        <a href="about.html#terms" data-i18n="foot.terms">Conditions</a>
-        <a href="about.html#privacy" data-i18n="foot.privacy">Confidentialité</a>
+        <a href="/about/#terms" data-i18n="foot.terms">Conditions</a>
+        <a href="/about/#privacy" data-i18n="foot.privacy">Confidentialité</a>
       </div>
     </div>
     <div class="fbot">
@@ -657,7 +657,7 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
 </aside>
 <div class="toast" id="toast"></div>
 
-<script>window.DEMO_BASE = "/repos";const TM = [];</script>
+<script>window.IMG_BASE="/";window.DEMO_BASE = "/repos";const TM = [];</script>
 <script>const WORDMARK = "<svg class=\"dotmx\" viewBox=\"0 0 579 101\" width=\"579\" height=\"101\" fill=\"currentColor\" aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid meet\"><circle cx=\"518.2\" cy=\"3.0\" r=\"3.0\"/><circle cx=\"527.4\" cy=\"3.0\" r=\"3.0\"/><circle cx=\"536.6\" cy=\"3.0\" r=\"3.0\"/><circle cx=\"3.0\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"12.2\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"21.4\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"30.6\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"39.8\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"49.0\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"58.2\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"67.4\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"76.6\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"95.0\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"104.2\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"141.0\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"150.2\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"159.4\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"196.2\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"205.4\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"233.0\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"242.2\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"251.4\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"260.6\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"269.8\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"279.0\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"288.2\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"315.8\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"325.0\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"334.2\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"343.4\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"352.6\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"361.8\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"371.0\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"398.6\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"407.8\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"417.0\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"453.8\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"463.0\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"499.8\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"509.0\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"518.2\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"527.4\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"536.6\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"545.8\" cy=\"12.2\" r=\"3.0\"/><circle cx=\"12.2\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"21.4\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"30.6\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"39.8\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"49.0\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"58.2\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"67.4\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"76.6\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"95.0\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"104.2\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"113.4\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"141.0\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"150.2\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"159.4\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"196.2\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"205.4\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"233.0\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"242.2\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"251.4\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"260.6\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"269.8\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"279.0\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"315.8\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"325.0\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"334.2\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"343.4\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"352.6\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"361.8\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"398.6\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"407.8\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"417.0\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"426.2\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"453.8\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"463.0\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"499.8\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"509.0\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"545.8\" cy=\"21.4\" r=\"3.0\"/><circle cx=\"39.8\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"49.0\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"95.0\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"104.2\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"113.4\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"141.0\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"150.2\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"159.4\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"168.6\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"187.0\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"196.2\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"205.4\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"233.0\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"242.2\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"315.8\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"325.0\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"398.6\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"407.8\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"417.0\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"426.2\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"453.8\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"463.0\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"490.6\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"499.8\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"509.0\" cy=\"30.6\" r=\"3.0\"/><circle cx=\"39.8\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"49.0\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"104.2\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"113.4\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"131.8\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"141.0\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"159.4\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"168.6\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"187.0\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"196.2\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"205.4\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"233.0\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"242.2\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"251.4\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"260.6\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"269.8\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"279.0\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"315.8\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"325.0\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"334.2\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"343.4\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"352.6\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"361.8\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"398.6\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"407.8\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"417.0\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"426.2\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"435.4\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"453.8\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"463.0\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"499.8\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"509.0\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"518.2\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"527.4\" cy=\"39.8\" r=\"3.0\"/><circle cx=\"39.8\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"49.0\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"104.2\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"113.4\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"131.8\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"141.0\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"159.4\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"168.6\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"187.0\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"196.2\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"233.0\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"242.2\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"251.4\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"260.6\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"269.8\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"279.0\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"315.8\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"325.0\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"334.2\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"343.4\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"352.6\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"361.8\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"398.6\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"407.8\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"426.2\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"435.4\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"453.8\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"463.0\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"499.8\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"509.0\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"518.2\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"527.4\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"536.6\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"545.8\" cy=\"49.0\" r=\"3.0\"/><circle cx=\"39.8\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"49.0\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"104.2\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"113.4\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"122.6\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"131.8\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"141.0\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"159.4\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"168.6\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"177.8\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"187.0\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"196.2\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"233.0\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"242.2\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"251.4\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"315.8\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"325.0\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"398.6\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"407.8\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"435.4\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"444.6\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"453.8\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"463.0\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"527.4\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"536.6\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"545.8\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"555.0\" cy=\"58.2\" r=\"3.0\"/><circle cx=\"39.8\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"49.0\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"104.2\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"113.4\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"122.6\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"131.8\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"141.0\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"168.6\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"177.8\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"187.0\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"196.2\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"233.0\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"242.2\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"315.8\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"325.0\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"398.6\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"407.8\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"435.4\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"444.6\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"453.8\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"463.0\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"545.8\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"555.0\" cy=\"67.4\" r=\"3.0\"/><circle cx=\"39.8\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"49.0\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"113.4\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"122.6\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"131.8\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"168.6\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"177.8\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"187.0\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"196.2\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"233.0\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"242.2\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"251.4\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"260.6\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"269.8\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"279.0\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"288.2\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"315.8\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"325.0\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"334.2\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"343.4\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"352.6\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"361.8\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"398.6\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"407.8\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"444.6\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"453.8\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"463.0\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"499.8\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"509.0\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"536.6\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"545.8\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"555.0\" cy=\"76.6\" r=\"3.0\"/><circle cx=\"39.8\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"49.0\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"113.4\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"122.6\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"131.8\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"168.6\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"177.8\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"187.0\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"233.0\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"242.2\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"251.4\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"260.6\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"269.8\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"279.0\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"288.2\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"315.8\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"325.0\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"334.2\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"343.4\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"352.6\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"361.8\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"371.0\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"398.6\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"407.8\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"444.6\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"453.8\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"463.0\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"499.8\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"509.0\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"518.2\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"527.4\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"536.6\" cy=\"85.8\" r=\"3.0\"/><circle cx=\"545.8\" cy=\"85.8\" r=\"3.0\"/></svg>";</script>
 <script>/* TWEENS — socle commun (i18n, panier, cartes, animations) */
 const I18N = {
@@ -807,11 +807,11 @@ const money = c => c === 0 ? t("card.free")
 const catName = c => (CATS[c]?.[LANG] || c);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = (s, r=document) => r.querySelector(s);
-const IMG = (typeof window !== "undefined" && window.IMG_BASE) || "";
+const IMG = (typeof window !== "undefined" && window.IMG_BASE) || "/";
 window.IMG_BASE = IMG;
-const thumbOf = x => IMG + "img/" + x.slug + ".webp";
+const thumbOf = x => IMG.replace(/\/?$/, "/") + "img/" + x.slug + ".webp";
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const detailUrl = x => `templates/tween-${x.slug}.html`;
+const detailUrl = x => `/templates/tween-${x.slug}.html`;
 const DEMO_BASE = (typeof window !== "undefined" && window.DEMO_BASE) || "../monorepo";
 window.DEMO_BASE = DEMO_BASE;
 // On pointe TOUJOURS vers le dossier (jamais index.html) : les démos utilisent des
