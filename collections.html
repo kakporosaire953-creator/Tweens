@@ -796,6 +796,7 @@ const $ = (s, r=document) => r.querySelector(s);
 const IMG = (typeof window !== "undefined" && window.IMG_BASE) || "/";
 window.IMG_BASE = IMG;
 const thumbOf = x => IMG.replace(/\/?$/, "/") + "img/" + x.slug + ".webp";
+// NB : thumbOf() est la seule source d'URL de vignette (x.thumb est relatif → cassé hors racine)
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const detailUrl = x => `/templates/tween-${x.slug}.html`;
 const DEMO_BASE = (typeof window !== "undefined" && window.DEMO_BASE) || "../monorepo";
@@ -1460,7 +1461,7 @@ function initCollections() {
   grid.innerHTML = SETS.map(s => {
     const items = TM.filter(x => x.cat === s.key).sort((a,b)=>b.stars-a.stars);
     if (!items.length) return "";
-    const strip = items.slice(0,3).map(x => `<i><img src="${x.thumb}" alt="" loading="lazy"></i>`).join("");
+    const strip = items.slice(0,3).map(x => `<i><img src="${thumbOf(x)}" alt="" loading="lazy"></i>`).join("");
     return `<a class="colcard" data-fx="intro" href="/library/?cat=${s.key}">
       <div class="strip">${strip}</div>
       <div class="cb">
