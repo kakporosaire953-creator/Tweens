@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://tweens-io.vercel.app/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://tweens-io.vercel.app/library.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://tweens-io.vercel.app/collections.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://tweens-io.vercel.app/about.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweens-io.vercel.app/library/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweens-io.vercel.app/collections/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://tweens-io.vercel.app/about/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tweens-io.vercel.app/templates/tween-PageTransitions.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tweens-io.vercel.app/templates/tween-RainEffect.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://tweens-io.vercel.app/templates/tween-SidebarTransitions.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>

@@ -164,13 +164,10 @@ h1.hero-title em{font-style:normal;color:var(--orange)}
   mix-blend-mode:multiply;opacity:.94;
 }
 .wordmark svg{width:min(96vw,1400px);height:auto;display:block;color:var(--ink)}
-.scroll-hint{
-  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);z-index:4;
-  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
-  color:rgba(23,20,15,.55);display:flex;flex-direction:column;align-items:center;gap:6px}
-.scroll-hint i{width:1px;height:26px;background:linear-gradient(rgba(23,20,15,.5),transparent);
-  animation:drop 1.9s ease-in-out infinite}
-@keyframes drop{0%{transform:scaleY(.2);opacity:0}40%{opacity:1}100%{transform:scaleY(1);opacity:0}}
+.hero-foot{
+  position:relative;z-index:4;display:flex;justify-content:center;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(23,20,15,.5);padding-bottom:12px}
 
 /* ── ticker ─────────────────────────────────────────────────── */
 .ticker{
@@ -338,17 +335,24 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
   .fgrid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:820px){
-  .scroll-hint{display:none}
   .hero{padding-bottom:8px}
   .wordmark{padding-top:30px}
   .hero-stats{gap:18px;margin-top:26px}
   .wrap{padding:0 18px}
-  .navpill{padding:4px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 20px)}
+  .navpill{padding:4px;flex-wrap:nowrap;justify-content:center;max-width:calc(100vw - 16px)}
+  .navpill.open{flex-wrap:wrap}
+  .navpill a,.navpill button.item{padding:9px 11px;font-size:13px}
+  .navpill .brand{padding:9px 12px 9px 10px}
+  .navpill .accent{padding:9px 12px}
+  .langpill button{padding:6px 7px}
+  .hero-stats{gap:12px 20px}
+  .hero-stats b{font-size:17px}
   .navpill .hide-m{display:none}
   .navpill.open .hide-m{display:block;width:100%;text-align:center;order:10;padding:11px 15px;
     border-radius:10px}
   .navpill.open{gap:2px;padding-bottom:7px}
-  .burger{display:grid;place-items:center;width:34px;height:34px;border-radius:999px}
+  .burger{display:grid;place-items:center;width:34px;height:34px;border-radius:999px;flex:none}
+  .navpill{min-height:44px}
   .hero{padding-top:96px}
   .hero-stats{gap:22px}
   .bands{grid-template-columns:1fr}
@@ -481,7 +485,128 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
   border-radius:11px;padding:13px 22px;font-size:14px;font-weight:650;
   display:inline-flex;align-items:center;gap:8px;transition:border-color .18s,transform .18s}
 .btn-line:hover{border-color:var(--ink);transform:translateY(-1px)}
+
+/* ═════════════════════════════════════════════════════════════
+   COUCHE MOTION — GSAP 3.15 + Lenis 1.3
+   · les états initiaux masqués n'existent que sous html.motion-ready
+     (ajouté en <head> uniquement si reduced-motion est off)
+   · tout est visible si la classe est absente → aucun contenu perdu
+   ═════════════════════════════════════════════════════════════ */
+
+/* barre de progression du scroll */
+#progress{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:120;pointer-events:none;
+  background:linear-gradient(90deg,var(--orange),#ff8a4d);transform:scaleX(0);
+  transform-origin:0 50%;display:none;
+}
+html.motion-ready #progress{display:block}
+
+/* anneau suiveur : desktop pointeur fin uniquement */
+#cursor{
+  position:fixed;top:0;left:0;width:30px;height:30px;margin:-15px 0 0 -15px;z-index:300;
+  border-radius:50%;border:1.5px solid rgba(23,20,15,.5);pointer-events:none;opacity:0;
+  display:none;place-items:center;will-change:transform;backface-visibility:hidden;
+}
+@media (hover:hover) and (pointer:fine){ #cursor{display:grid} }
+#cursor b{
+  font:700 10px/1 var(--mono);letter-spacing:.02em;text-transform:uppercase;
+  color:#fff;transform:scale(.5);opacity:0;transition:opacity .2s;white-space:nowrap;
+}
+#cursor[data-on]{background:var(--ink);border-color:transparent;mix-blend-mode:normal}
+#cursor[data-on] b{opacity:1;transform:scale(.5)}
+
+/* lignes découpées par SplitText — le padding compense les jambages */
+.st-line{will-change:transform;padding-bottom:.14em;margin-bottom:-.14em}
+/* les retours manuels ne servent que sans JS : SplitText recalcule les lignes */
+.split-lines br{display:none}
+.split-mask{will-change:transform}
+
+/* états initiaux : uniquement quand la motion tourne */
+html.motion-ready .rv{opacity:0;transform:translateY(26px);transition:none}
+html.motion-ready .card{animation:none;opacity:0;transform:translateY(20px)}
+html.motion-ready .hero-inner,
+html.motion-ready .wordmark,
+html.motion-ready .hero-foot{opacity:0}
+html.motion-ready .hero-inner [data-fx="intro"],
+html.motion-ready [data-fx="intro"]{opacity:0;transform:translateY(16px)}
+html.motion-ready .band .mosaic i{opacity:0}
+
+/* ── section épinglée : la méthode ─────────────────────────── */
+#process .pinsec{
+  display:grid;grid-template-columns:1fr 1.12fr;gap:56px;align-items:center;
+  min-height:min(88svh,760px);
+}
+.pinsec .pinleft{max-width:52ch}
+.pinsec .pinright{position:relative;min-height:330px;display:flex;align-items:center}
+.stepcard{
+  background:var(--paper-2);border:1px solid var(--line);border-radius:22px;
+  padding:30px 32px 32px;box-shadow:0 34px 60px -48px rgba(23,20,15,.8);
+  will-change:transform;
+}
+.pin-on .pinright{display:block;min-height:320px}
+.pin-on .stepcard{position:absolute;top:0;left:0;right:0;margin:0}
+.pin-on .stepcard:first-child{position:relative}
+.stepcard .n{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.14em}
+.stepcard h4{font-family:var(--mono);font-size:21px;letter-spacing:-.03em;margin:14px 0 10px}
+.stepcard p{font-size:14px;color:var(--ink-2);line-height:1.65}
+.stepcard{min-height:248px;display:flex;flex-direction:column}
+.stepcard p{margin-bottom:18px}
+.stepcard .cfoot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--dim);border-top:1px solid var(--line-soft);padding-top:14px;position:relative;z-index:2}
+.stepcard .cfoot b{color:var(--orange);font-size:14px}
+.stepcard .glyph{
+  position:absolute;right:16px;top:52px;font-family:var(--mono);font-size:64px;font-weight:700;
+  letter-spacing:-.06em;color:rgba(23,20,15,.07);pointer-events:none;line-height:1;
+}
+.pindots{display:flex;gap:7px;margin-top:22px}
+.pindot{width:26px;height:3px;border-radius:2px;background:rgba(23,20,15,.16);transition:background .3s}
+.pindot.on{background:var(--orange)}
+
+@media (max-width:899px){
+  #process .pinsec{grid-template-columns:1fr;gap:26px;min-height:0}
+  .pinsec .pinright{min-height:0;display:grid;gap:14px}
+  .pinsec .pinleft{margin-bottom:4px}
+  .stepcard{position:relative !important;transform:none !important;opacity:1 !important}
+  .pindots{display:none}
+}
+
+/* ── survols de cartes : l'inversion de contraste remplace le nudge ── */
+@media (hover:hover){
+  .card:hover{opacity:1}
+  .card:hover .shot img{transform:scale(1.055);filter:contrast(1.08) saturate(1.1)}
+  .card:hover .ctitle{color:var(--orange)}
+}
+.card .ctitle{transition:color .25s}
+
+/* ── transition de page (calque image) ─────────────────────── */
+.flipclone{
+  position:fixed;z-index:400;pointer-events:none;object-fit:cover;
+  border-radius:14px;margin:0;max-width:none;will-change:top,left,width,height;
+}
+
+/* ── panier : le tiroir se fige sans Lenis ─────────────────── */
+.lenis-stopped body{overflow:hidden}
+
+/* ── garde-fous mouvement réduit : rien ne bouge, tout reste lisible ── */
+@media (prefers-reduced-motion: reduce){
+  html.motion-ready .rv,
+  html.motion-ready .card,
+  html.motion-ready .hero-inner,
+  html.motion-ready .wordmark,
+  html.motion-ready .hero-foot,
+  html.motion-ready [data-fx="intro"],
+  html.motion-ready .band .mosaic i{opacity:1 !important;transform:none !important}
+  #cursor,#progress{display:none !important}
+  .flipclone{display:none !important}
+  .st-line{overflow:visible !important}
+  .pinsec .pinright{display:grid;gap:14px}
+  .stepcard{position:relative !important;opacity:1 !important;transform:none !important}
+}
 </style>
+<script>/* motion : les états masqués n'existent que si le visiteur accepte le mouvement */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion-ready");</script>
+</head>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Menu Hover Effects — Menu de navigation", "description": "Some inspiration for menu hover effects.", "image": "https://tweens-io.vercel.app/img/MenuHoverEffects.webp", "url": "https://tweens-io.vercel.app/templates/tween-MenuHoverEffects.html", "brand": {"@type": "Brand", "name": "TWEENS"}, "category": "Menu de navigation", "offers": {"@type": "Offer", "price": "0.00", "priceCurrency": "EUR", "availability": "https://schema.org/InStock"}}</script>
 </head>
 <body>
@@ -509,6 +634,9 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding:48px 0 32px;posi
     </div>
   </div>
 </nav>
+
+<div id="progress" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"><b></b></div>
 
 <main class="detail" id="main">
   <div class="wrap">
@@ -806,8 +934,8 @@ function toast(msg) {
 /* ── carte de template ── */
 function cardHTML(x, i = 0) {
   const inCart = cart.includes(x.slug);
-  return `<article class="card" data-slug="${esc(x.slug)}" style="animation-delay:${Math.min(i*35,420)}ms">
-    <a class="shot" href="${detailUrl(x)}">
+  return `<article class="card" data-slug="${esc(x.slug)}" style="--i:${i};animation-delay:${Math.min(i*35,420)}ms">
+    <a class="shot" href="${detailUrl(x)}" data-cursor="${esc(t("card.preview"))}">
       <img src="${thumbOf(x)}" alt="${esc(x.title)}" loading="lazy" decoding="async"
            onerror="this.onerror=null;this.src='/demo-fallback.jpg'">
       <span class="tagprice ${x.price === 0 ? "free" : ""}">${money(x.price)}</span>
@@ -839,6 +967,8 @@ function bindCards(root = document) {
 
 /* ── i18n appliqué au DOM ── */
 function applyLang() {
+  // si les titres sont découpés par SplitText, on rend le HTML d'origine avant de le traduire
+  if (window.TWEENS_MOTION && window.TWEENS_MOTION.revertSplits) window.TWEENS_MOTION.revertSplits();
   document.documentElement.lang = LANG;
   $$("[data-i18n]").forEach(el => {
     const v = I18N[LANG][el.dataset.i18n];
@@ -857,16 +987,20 @@ function applyLang() {
   if (en) en.classList.toggle("on", LANG === "en");
   renderCart();
   if (typeof onLangChange === "function") onLangChange();
+  if (window.TWEENS_MOTION && window.TWEENS_MOTION.afterLang) window.TWEENS_MOTION.afterLang();
 }
 
 /* ── nav + reveal ── */
 function initChrome() {
   const nav = $("#navbar");
   if (nav) addEventListener("scroll", () => nav.classList.toggle("shrunk", scrollY > 40), {passive:true});
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), {threshold:.12, rootMargin:"0px 0px -40px"});
-  $$(".rv").forEach(el => io.observe(el));
+  // repli sans JS d'animation (GSAP absent / reduced-motion) : les .rv restent lisibles
+  if (!(window.TWEENS_MOTION && window.TWEENS_MOTION.enabled)) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    }), {threshold:.12, rootMargin:"0px 0px -40px"});
+    $$(".rv").forEach(el => io.observe(el));
+  }
   const co = $("#cart-open"); if (co) co.onclick = () => { renderCart(); $("#drawer")?.classList.add("open"); };
   const cc = $("#cart-close"); if (cc) cc.onclick = () => $("#drawer")?.classList.remove("open");
   const ck = $("#checkout"); if (ck) ck.onclick = e => { e.preventDefault(); toast(t("toast.checkout")); };
@@ -881,7 +1015,521 @@ function initChrome() {
   addEventListener("keydown", e => { if (e.key === "Escape") $("#drawer")?.classList.remove("open"); });
 }
 
-function boot() { initChrome(); applyLang(); renderCart(); }
+function boot() {
+  initChrome(); applyLang(); renderCart();
+  // la couche motion démarre après le premier rendu : aucun tween sur du DOM absent
+  const go = () => { if (window.TWEENS_MOTION && window.TWEENS_MOTION.init) window.TWEENS_MOTION.init(); };
+  // les libs motion arrivent en <script defer> : elles sont là avant DOMContentLoaded
+  if (window.gsap || document.readyState === "complete") requestAnimationFrame(go);
+  else document.addEventListener("DOMContentLoaded", () => requestAnimationFrame(go));
+}
+
+/* ─────────────────────────────────────────────────────────────
+   TWEENS — couche motion
+   GSAP 3.15 (core + ScrollTrigger + SplitText + Flip + CustomEase) + Lenis 1.3
+
+   Règle absolue : aucune information ne dépend d'une animation.
+   · sans GSAP  → html.motion-ready est retiré, tout est visible
+   · reduced-motion → aucune animation, états finaux visibles
+   · pas de scroll possible sans Lenis : il est un confort, pas une condition
+   ───────────────────────────────────────────────────────────── */
+(function () {
+  "use strict";
+
+  const M = (window.TWEENS_MOTION = window.TWEENS_MOTION || {});
+  let gsap = null;   // remplis au démarrage : les libs sont chargées en defer
+  let ST = null;
+  const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduceQ = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fineQ = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  M.enabled = false;
+  M.reduce = reduceQ();
+  M.inited = false;
+  M.lenis = null;
+
+  const safe = (label, fn) => {
+    try { return fn(); }
+    catch (e) { console.warn("[motion:" + label + "]", e); }
+  };
+  /* restaure la visibilité CSS de secours : l'état caché est piloté par .motion-ready */
+  const kill = () => {
+    root.classList.remove("motion-ready", "pin-on");
+    M.enabled = false;
+    if (gsap) {
+      gsap.set(
+        [...$$(".rv"), ...$$(".card"), ...$$("#wordmark"), ...$$(".hero-inner"), ...$$(".hero-foot"), ...$$('[data-fx="intro"]')],
+        { clearProps: "all" }
+      );
+    }
+  };
+
+  /* ═════════════ 1. smooth scroll (Lenis ⇄ GSAP) ═════════════ */
+  function initLenis() {
+    if (!window.Lenis) return;
+    const lenis = new window.Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.6,
+      syncTouch: false,
+      autoRaf: false            // c'est le ticker GSAP qui pilote : un seul raf
+    });
+    M.lenis = lenis;
+    lenis.on("scroll", ST.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // ancres internes (#faq, #process…) via Lenis
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute("href");
+      if (!id || id === "#" || a.target === "_blank") return;
+      const el = document.querySelector(id);
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el, { offset: -90, duration: 1.1 });
+      history.replaceState(null, "", id);
+    });
+
+    // le tiroir panier fige le scroll du fond
+    const drawer = $("#drawer");
+    if (drawer) {
+      new MutationObserver(() => drawer.classList.contains("open") ? lenis.stop() : lenis.start())
+        .observe(drawer, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+
+  /* ═════════════ 2. barre de progression ═════════════ */
+  function initProgress() {
+    const bar = $("#progress");
+    if (!bar || !ST) return;
+    gsap.to(bar, {
+      scaleX: 1, ease: "none",
+      scrollTrigger: { trigger: document.documentElement, start: 0, end: "max", scrub: 0.35 }
+    });
+  }
+
+  /* ═════════════ 3. hero : révélation par lignes + parallaxe ═════════════ */
+  function initHero() {
+    const hero = $(".hero");
+    if (!hero) return;
+    const title = $(".hero-title", hero);
+    let split = null;
+
+    if (title && window.SplitText) {
+      split = safe("split-hero", () => {
+        const sp = window.SplitText.create(title, { type: "lines", linesClass: "st-line", autoSplit: true });
+        title.classList.add("split-lines");
+        return sp;
+      });
+    }
+
+    // html.motion-hero masque le hero tant que l'intro n'a pas eu lieu :
+    // à la fin, on rend la main au CSS (aucun contenu ne reste conditionné à un tween).
+    const tl = gsap.timeline({ delay: 0.1, defaults: { ease: "expo.out" } });
+    tl.to([".hero-inner", "#wordmark", ".hero-foot"], {
+      opacity: 1, duration: 0.55, ease: "power1.out", stagger: 0.06
+    });
+    if (split && split.lines.length) {
+      tl.from(split.lines, { y: 46, opacity: 0, duration: 1.15, stagger: 0.09 }, "-=0.3");
+    }
+    tl.from(".hero .eyebrow", { y: 16, opacity: 0, duration: 0.8 }, "-=0.9")
+      .from(".hero-sub", { y: 20, opacity: 0, duration: 0.9 }, "-=0.76")
+      .from(".searchwrap", { y: 20, opacity: 0, duration: 0.9 }, "-=0.78")
+      .from(".hero-stats > div", { y: 14, opacity: 0, duration: 0.7, stagger: 0.07 }, "-=0.72")
+      .add(() => {
+        root.classList.remove("motion-hero");
+        gsap.set([".hero-inner", "#wordmark", ".hero-foot"], { opacity: 1 });
+        $$(".hero .eyebrow, .hero-sub, .searchwrap, .hero-stats > div").forEach((el) => {
+          el.style.removeProperty("opacity"); el.style.removeProperty("transform");
+        });
+        if (ST) ST.refresh();
+      });
+
+    // parallaxe : le wordmark descend plus lentement que la page
+    if (ST) {
+      gsap.to("#wordmark", {
+        yPercent: 14, ease: "none",
+        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true }
+      });
+      gsap.to(".hero-inner", {
+        yPercent: -6, opacity: 0.35, ease: "none",
+        scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true }
+      });
+    }
+    M._heroSplit = split;
+  }
+
+  /* ═════════════ 4. révélations au scroll (.rv) ═════════════ */
+  function initReveal() {
+    const els = $$(".rv").filter(el => !el.dataset.rev);
+    els.forEach((el) => {
+      el.dataset.rev = "1";
+      if (M.lenis && M.lenis.rootElement && !el.hasAttribute("data-lenis-prevent")) el.setAttribute("data-lenis-prevent", "true");
+      const delay = parseFloat(getComputedStyle(el).transitionDelay) || 0;
+      gsap.to(el, {
+        opacity: 1, y: 0, duration: 0.85, ease: "power3.out", delay,
+        scrollTrigger: { trigger: el, start: "top 90%", once: true }
+      });
+    });
+  }
+
+  /* ═════════════ 5. titres de section : révélation par mots ═════════════ */
+  const SPLITS = [];
+  function initTitles() {
+    if (!window.SplitText) return;
+    $$("h2.sec-title, .aboutbody h2, .dsec > h2:not(.buytitle)").forEach((el) => {
+      if (el.dataset.split) return;
+      el.dataset.split = "1";
+      safe("split-title", () => {
+        const sp = window.SplitText.create(el, {
+          type: "words,lines",
+          mask: "lines",
+          linesClass: "st-line",
+          autoSplit: true,
+          onSplit(self) {
+            return gsap.from(self.words, {
+              yPercent: 100, opacity: 0, duration: 0.9, ease: "expo.out", stagger: 0.045,
+              scrollTrigger: { trigger: el, start: "top 90%", once: true }
+            });
+          }
+        });
+        SPLITS.push(sp);
+      });
+    });
+  }
+  M.revertSplits = function () {
+    SPLITS.splice(0).forEach((sp) => safe("revert-split", () => sp.revert()));
+    if (M._heroSplit) safe("revert-hero", () => M._heroSplit.revert());
+    $$("[data-split]").forEach((el) => (el.dataset.split = ""));
+  };
+
+  /* ═════════════ 6. cartes : apparition en cascade ═════════════ */
+  M.cards = function (container) {
+    if (!M.enabled) return;
+    const cards = $$(".card", container || document).filter((c) => !c.dataset.m);
+    if (!cards.length) return;
+    const vh = window.innerHeight;
+    const now = [], later = [];
+    cards.forEach((c) => (c.getBoundingClientRect().top < vh * 0.94 ? now : later).push(c));
+    now.forEach((c) => (c.dataset.m = "1"));
+    later.forEach((c) => (c.dataset.m = "1"));
+    if (now.length) {
+      gsap.to(now, { opacity: 1, y: 0, duration: 0.75, ease: "power3.out", stagger: 0.055, overwrite: true });
+    }
+    later.forEach((c) => {
+      gsap.to(c, {
+        opacity: 1, y: 0, duration: 0.8, ease: "power3.out", overwrite: true,
+        scrollTrigger: { trigger: c, start: "top 94%", once: true }
+      });
+    });
+  };
+
+  /* ═════════════ 7. compteurs ═════════════ */
+  function initCounters() {
+    $$("[data-count]").forEach((el) => {
+      if (el.dataset.counted) return;
+      el.dataset.counted = "1";
+      const target = parseFloat(el.dataset.count) || 0;
+      const fmt = (v) => (+v).toLocaleString(document.documentElement.lang === "fr" ? "fr-FR" : "en-GB");
+      const obj = { v: 0 };
+      gsap.to(obj, {
+        v: target, duration: 1.6, ease: "power2.out",
+        scrollTrigger: { trigger: el, start: "top 95%", once: true },
+        onUpdate: () => (el.textContent = fmt(Math.round(obj.v)))
+      });
+    });
+  }
+
+  /* ═════════════ 8. section épinglée (méthode) ═════════════ */
+  function initPin() {
+    const sec = $(".pinsec");
+    if (!sec || !ST) return;
+    if (window.innerWidth < 900) return;           // mobile : pile classique, pas d'épingle
+    const cards = $$(".stepcard", sec);
+    if (cards.length < 2) return;
+    root.classList.add("pin-on");
+    gsap.set(cards.slice(1), { yPercent: 104, opacity: 0 });
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: sec,
+        start: "top top",
+        end: () => "+=" + Math.round(cards.length * 46) + "%",
+        pin: true,
+        pinSpacing: true,
+        anticipatePin: 1,
+        scrub: 0.6,
+        invalidateOnRefresh: true
+      }
+    });
+    const dots = $$(".pindot", sec);
+    cards.forEach((card, i) => {
+      if (!i) return;
+      tl.to(cards[i - 1], { yPercent: -16, opacity: 0, scale: 0.965, duration: 1, ease: "power2.inOut" }, i - 1)
+        .to(card, { yPercent: 0, opacity: 1, duration: 1, ease: "power2.inOut" }, i - 1)
+        .add(() => dots.forEach((d, k) => d.classList.toggle("on", k === i)), i - 0.5);
+    });
+    if (dots.length) dots[0].classList.add("on");
+    // état de repos garanti après chaque recalcul (resize, polices, i18n)
+    ScrollTrigger.addEventListener("refreshInit", () => gsap.set(cards.slice(1), { yPercent: 104, opacity: 0 }));
+    ScrollTrigger.addEventListener("refresh", () => { if (tl.progress() === 0) gsap.set(cards.slice(1), { yPercent: 104, opacity: 0 }); });
+  }
+
+  /* ═════════════ 9. parallaxe générique ═════════════ */
+  function initParallax() {
+    if (!ST) return;
+    $$("[data-parallax]").forEach((el) => {
+      const amt = parseFloat(el.dataset.parallax) || 10;
+      gsap.to(el, {
+        yPercent: amt, ease: "none",
+        scrollTrigger: { trigger: el.closest("[data-parallax-scope]") || el, start: "top bottom", end: "bottom top", scrub: true }
+      });
+    });
+    // visuel de fiche : léger glissement interne, jamais de bord visible
+    const shot = $(".dshot img");
+    if (shot) {
+      gsap.fromTo(shot, { yPercent: -3 }, {
+        yPercent: 3, ease: "none",
+        scrollTrigger: { trigger: shot.closest(".dshot"), start: "top bottom", end: "bottom top", scrub: true }
+      });
+    }
+  }
+
+  /* ═════════════ 10. souris : anneau suiveur + aimantation ═════════════ */
+  function initCursor() {
+    if (!fineQ() || !$("#cursor")) return;
+    const ring = $("#cursor");
+    const xTo = gsap.quickTo(ring, "x", { duration: 0.42, ease: "power3.out" });
+    const yTo = gsap.quickTo(ring, "y", { duration: 0.42, ease: "power3.out" });
+    let shown = false;
+    window.addEventListener("pointermove", (e) => {
+      if (!shown) { shown = true; gsap.to(ring, { opacity: 1, duration: 0.3 }); }
+      xTo(e.clientX); yTo(e.clientY);
+    }, { passive: true });
+    document.addEventListener("pointerover", (e) => {
+      const hot = e.target.closest("a, button, .card, [data-cursor]");
+      if (!hot) return;
+      const label = hot.dataset.cursor || "";
+      ring.dataset.label = label;
+      const b = ring.firstElementChild;
+      if (b) b.textContent = label;
+      gsap.to(ring, { scale: label ? 2.3 : 1.9, borderWidth: label ? 0 : 1.5, duration: 0.35, ease: "power3.out" });
+      if (label) ring.dataset.on = "1"; else delete ring.dataset.on;
+    });
+    document.addEventListener("pointerout", (e) => {
+      if (!e.target.closest("a, button, .card, [data-cursor]")) return;
+      if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("a, button, .card, [data-cursor]")) return;
+      ring.dataset.label = ""; delete ring.dataset.on;
+      gsap.to(ring, { scale: 1, borderWidth: 1.5, duration: 0.35, ease: "power3.out" });
+    });
+    window.addEventListener("pointerdown", () => gsap.to(ring, { scale: 0.8, duration: 0.15, overwrite: "auto" }));
+    window.addEventListener("pointerup", () => gsap.to(ring, { scale: 1, duration: 0.25, overwrite: "auto" }));
+  }
+
+  function initMagnetic() {
+    if (!fineQ()) return;
+    $$(".hero .go, .cta .btn, .erractions .btn-solid, .erractions .btn-line, .fpill").forEach((el) => {
+      if (el.dataset.mag) return;
+      el.dataset.mag = "1";
+      const xTo = gsap.quickTo(el, "x", { duration: 0.4, ease: "power3.out" });
+      const yTo = gsap.quickTo(el, "y", { duration: 0.4, ease: "power3.out" });
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        xTo((e.clientX - (r.left + r.width / 2)) * 0.22);
+        yTo((e.clientY - (r.top + r.height / 2)) * 0.28);
+      });
+      el.addEventListener("pointerleave", () => { xTo(0); yTo(0); });
+    });
+  }
+
+  /* ═════════════ 11. transition de page carte → fiche ═════════════ */
+  function initFlipNav() {
+    if (!fineQ()) return;
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest(".card .shot, .card .ctitle");
+      if (!link) return;
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (e.target.closest("[data-act]")) return;
+      const href = link.getAttribute("href");
+      const card = link.closest(".card");
+      const img = card && card.querySelector("img");
+      if (!href || !img || !href.startsWith("/templates/")) return;
+      e.preventDefault();
+      const r = img.getBoundingClientRect();
+      const clone = img.cloneNode(false);
+      clone.className = "flipclone";
+      Object.assign(clone.style, {
+        top: r.top + "px", left: r.left + "px",
+        width: r.width + "px", height: r.height + "px"
+      });
+      document.body.appendChild(clone);
+      gsap.set(clone, { opacity: 1 });
+      const tl = gsap.timeline({
+        onComplete: () => { window.location.href = href; }
+      });
+      tl.to("#main, footer, .navbar, #progress", { opacity: 0, duration: 0.32, ease: "power2.in" }, 0)
+        .to(clone, {
+          top: 0, left: 0, width: "100vw", height: "100vh", borderRadius: 0,
+          duration: 0.62, ease: "tweens"
+        }, 0.02)
+        .to(".dots", { opacity: 0, duration: 0.4 }, 0);
+    });
+  }
+
+  /* ═════════════ 12. entrées de page (fiche, bibliothèque, 404) ═════════════ */
+  function initIntroFx() {
+    const els = $$('[data-fx="intro"]');
+    const heads = $$(".libhead .eyebrow, .libhead .libtitle, .libhead .libsub, .detail .crumb, .errh1, .errsub, .erractions");
+    if (!els.length && !heads.length) return;
+    const tl = gsap.timeline({ delay: 0.05, defaults: { ease: "expo.out" } });
+    if (els.length) tl.to(els, { opacity: 1, duration: 0.45, stagger: 0.07, ease: "power1.out" });
+    heads.forEach((el, i) => tl.from(el, { y: 18, opacity: 0, duration: 0.8 }, 0.05 + i * 0.06));
+    const code = $(".errcode");
+    if (code) tl.from(code.children, { opacity: 0, scale: 0.55, transformOrigin: "50% 50%", duration: 0.9, stagger: 0.008, ease: "power2.out" }, 0.1);
+  }
+
+  function initDetailIntro() {
+    const shot = $(".dshot");
+    if (!shot) return;
+    gsap.from(shot, { scale: 0.965, opacity: 0, duration: 1, ease: "tweens", delay: 0.05 });
+    gsap.fromTo(".dright > *", { y: 26, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, delay: 0.22, ease: "power3.out", clearProps: "opacity,transform" });
+    gsap.from(".dsec", { y: 22, opacity: 0, duration: 0.7, stagger: 0.08, delay: 0.1, ease: "power3.out", clearProps: "opacity,transform" });
+  }
+
+  /* ═════════════ 13. accordéon FAQ ═════════════ */
+  function initFaq() {
+    $$(".faqitem").forEach((d) => {
+      if (d.dataset.fx) return;
+      d.dataset.fx = "1";
+      const p = d.querySelector("p");
+      const plus = d.querySelector("summary span:last-child");
+      if (plus) gsap.set(plus, { transformOrigin: "50% 50%" });
+      d.addEventListener("toggle", () => {
+        if (!p) return;
+        if (d.open) {
+          gsap.fromTo(p, { height: 0, opacity: 0, y: -6 },
+            { height: "auto", opacity: 1, y: 0, duration: 0.45, ease: "power2.out", clearProps: "height" });
+          if (plus) gsap.to(plus, { rotate: 135, duration: 0.35, ease: "power2.out" });
+        } else if (plus) {
+          gsap.to(plus, { rotate: 0, duration: 0.35, ease: "power2.out" });
+        }
+      });
+    });
+  }
+
+  /* ═════════════ 14. respiration des bandeaux ═════════════ */
+  function initBands() {
+    $$(".band").forEach((b) => {
+      // ce sont les tuiles (i) qui sont masquées en CSS : on les révèle, pas les img
+      const tiles = $$(".mosaic i", b);
+      if (tiles.length) {
+        gsap.fromTo(tiles, { opacity: 0, y: 14, scale: 1.04 }, {
+          opacity: 1, y: 0, scale: 1, duration: 0.75, stagger: 0.05, ease: "power2.out",
+          scrollTrigger: { trigger: b, start: "top 90%", once: true }
+        });
+      }
+      const pills = $$(".pills i", b);
+      if (pills.length) {
+        gsap.fromTo(pills, { opacity: 0, y: 10 }, {
+          opacity: 1, y: 0, duration: 0.5, stagger: 0.06, ease: "power2.out",
+          scrollTrigger: { trigger: b, start: "top 90%", once: true }
+        });
+      }
+    });
+    // les .colcard sont révélées par l'intro de page (initIntroFx)
+  }
+
+  /* ═════════════ init / refresh ═════════════ */
+  M.init = function () {
+    if (M.inited) return;
+    M.inited = true;
+
+    gsap = window.gsap;
+    ST = window.ScrollTrigger;
+
+    if (!gsap || reduceQ() || !root.classList.contains("motion-ready")) { kill(); return; }
+
+    safe("plugins", () => {
+      const p = [ST, window.SplitText, window.Flip, window.CustomEase].filter(Boolean);
+      if (p.length) gsap.registerPlugin(...p);
+      if (window.CustomEase) {
+        window.CustomEase.create("tweens", "M0,0 C0.16,0.84 0.24,1 1,1");
+        window.CustomEase.create("tweensInOut", "M0,0 C0.65,0 0.35,1 1,1");
+      }
+      if (ST) ST.config({ ignoreMobileResize: true });
+      gsap.defaults({ ease: "power3.out" });
+    });
+
+    M.enabled = true;
+
+    safe("lenis", initLenis);
+    safe("progress", initProgress);
+    safe("hero", initHero);
+    safe("reveal", initReveal);
+    safe("titles", initTitles);
+    safe("cards", () => M.cards());
+    safe("counters", initCounters);
+    safe("pin", initPin);
+    safe("parallax", initParallax);
+    safe("cursor", initCursor);
+    safe("magnetic", initMagnetic);
+    safe("flipnav", initFlipNav);
+    safe("intro", initIntroFx);
+    safe("detail-intro", initDetailIntro);
+    safe("faq", initFaq);
+    safe("bands", initBands);
+    safe("refresh", () => { if (ST) ST.refresh(); });
+
+    // le ticker reste en CSS : on ne le double pas avec un tween JS
+    window.addEventListener("load", () => ST && ST.refresh());
+  };
+
+  /* à appeler après chaque rendu dynamique */
+  M.refresh = function (root) {
+    if (!M.enabled) return;
+    safe("re-reveal", () => { initReveal(); initTitles(); initCounters(); initBands(); });
+    if (root) safe("re-cards", () => M.cards(root));
+    safe("re-st", () => requestAnimationFrame(() => ST && ST.refresh()));
+  };
+
+  /* l'i18n réécrit le texte : on rend le HTML aux titres, la page se traduit,
+     puis on redécoupe et on rejoue les révélations. */
+  M.revertSplits = function () {
+    SPLITS.splice(0).forEach((sp) => safe("revert-split", () => sp.revert()));
+    if (M._heroSplit) { safe("revert-hero", () => M._heroSplit.revert()); M._heroSplit = null; }
+    $$(".split-lines").forEach((el) => el.classList.remove("split-lines"));
+    $$("[data-split]").forEach((el) => delete el.dataset.split);
+    $$(".rv").forEach((el) => delete el.dataset.rev);
+  };
+
+  M.afterLang = function () {
+    if (!M.enabled) return;
+    requestAnimationFrame(() => {
+      safe("re-split-titles", initTitles);
+      safe("re-split-hero", () => {
+        const t = $(".hero-title");
+        if (!t || !window.SplitText) return;
+        t.classList.add("split-lines");
+        M._heroSplit = window.SplitText.create(t, { type: "lines", linesClass: "st-line", autoSplit: true });
+        gsap.from(M._heroSplit.lines, { y: 34, opacity: 0, duration: 0.85, stagger: 0.06, ease: "expo.out" });
+      });
+      safe("re-reveal", initReveal);
+      safe("re-st", () => ST && ST.refresh());
+    });
+  };
+
+  M.kill = kill;
+
+  const watchdog = () => { if (!M.enabled) kill(); };
+  if (document.readyState === "complete") setTimeout(watchdog, 1200);
+  else window.addEventListener("load", () => setTimeout(watchdog, 1200));
+})();
 </script>
 <script>/* TWEENS — fiche template */
 function initDetail() {
@@ -914,7 +1562,7 @@ function initDetail() {
                      .sort((a,b) => b.stars - a.stars).slice(0,4);
   const rg = $("#related");
   if (rg) {
-    if (related.length) { rg.innerHTML = related.map((y,i) => cardHTML(y,i)).join(""); bindCards(rg); }
+    if (related.length) { rg.innerHTML = related.map((y,i) => cardHTML(y,i)).join(""); bindCards(rg); window.TWEENS_MOTION?.refresh(rg); }
     else $("#related-sec").style.display = "none";
   }
 }
@@ -930,5 +1578,12 @@ function onLangChange() {
 }
 initDetail(); boot();
 </script>
+<script defer src="/vendor/gsap.min.js"></script>
+<script defer src="/vendor/ScrollTrigger.min.js"></script>
+<script defer src="/vendor/SplitText.min.js"></script>
+<script defer src="/vendor/Flip.min.js"></script>
+<script defer src="/vendor/CustomEase.min.js"></script>
+<script defer src="/vendor/lenis.min.js"></script>
+
 </body>
 </html>

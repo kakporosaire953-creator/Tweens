@@ -43,3 +43,18 @@ python3 scripts/capture_thumbs.py    # recapturer les vignettes
 ## Licences
 
 Chaque projet de `repos/` conserve sa licence d'origine, affichée sur sa fiche.
+
+## Animation (couche motion)
+
+Le site embarque **GSAP 3.15** (core, ScrollTrigger, SplitText, Flip, CustomEase) et **Lenis 1.3**,
+auto-hébergés dans `/vendor` — aucun CDN, aucune requête tierce :
+
+- défilement lissé Lenis piloté par le ticker GSAP (un seul `requestAnimationFrame`) ;
+- titre du hero révélé ligne par ligne (SplitText), parallaxe du wordmark ;
+- révélations au scroll (`.rv`, cartes en cascade, tuiles des bandeaux, compteurs animés) ;
+- section « méthode » épinglée (ScrollTrigger `pin` + empilement scrubbé des trois étapes) ;
+- barre de progression de lecture, anneau de curseur contextuel, aimantation des CTA ;
+- transition carte → fiche (l'aperçu s'agrandit plein cadre).
+
+Accessibilité : `prefers-reduced-motion` désactive toute la couche et affiche l'état final
+(aucun contenu n'est conditionné à une animation) ; sans JavaScript, tout reste visible.
