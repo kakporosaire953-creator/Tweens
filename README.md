@@ -58,3 +58,18 @@ auto-hébergés dans `/vendor` — aucun CDN, aucune requête tierce :
 
 Accessibilité : `prefers-reduced-motion` désactive toute la couche et affiche l'état final
 (aucun contenu n'est conditionné à une animation) ; sans JavaScript, tout reste visible.
+
+## Hero cinématique
+
+La page d'accueil reprend la séquence de *superlocaldesign.com* :
+
+1. au chargement, les points convergent vers le centre puis dessinent deux bandeaux en
+   matrice de points (*TWEENS 2026* / *276 TEMPLATES*) et la marque `tweens` ;
+2. la composition pulse une fois puis se dissout ;
+3. au défilement (section épinglée ≈ 5 écrans, un seul ScrollTrigger `scrub` donc
+   entièrement rembobinable) : le manifeste s'écrit en points, les captures de templates
+   s'envolent en bulles, un orbe dégradé pulse, puis une capture passe plein cadre.
+
+Tout est rendu sur un `<canvas>` 2D (≈ 3 500 points), sans WebGL ni librairie 3D :
+`scripts/_hero_scene.js` + figures générées par `scripts/dot_hero.py` (`hero_dots.json`).
+La police monospace du rendu est auto-hébergée (`/fonts/mono-bold.woff2`).
