@@ -9,8 +9,9 @@ demos, fully static and self-hosted.
 
 Production site: **https://tweens-io.vercel.app**
 
-**Version française :** `README.md` — the translation files sit at the root of the repository
-(`i18n.py`, `glossary.json`, `translation-memory.json`).
+<a href="README.md"><img src="https://img.shields.io/badge/%F0%9F%87%AB%F0%9F%87%B7_Lire_en_fran%C3%A7ais-17140F?style=for-the-badge" alt="Lire ce README en français" height="34"></a>
+
+Translation files: `i18n.py`, `glossary.json`, `translation-memory.json` (repository root).
 
 | | |
 |---|---|

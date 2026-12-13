@@ -5,7 +5,9 @@ détaillées et démos exécutables, entièrement statique et auto-hébergé.
 
 Site en production : **https://tweens-io.vercel.app**
 
-**Version anglaise :** `README.en.md` — les fichiers de traduction se trouvent à la racine du dépôt (`i18n.py`, `glossary.json`, `translation-memory.json`).
+<a href="README.en.md"><img src="https://img.shields.io/badge/%F0%9F%87%AC%F0%9F%87%A7_Read_in_English-17140F?style=for-the-badge" alt="Read this README in English" height="34"></a>
+
+Fichiers de traduction : `i18n.py`, `glossary.json`, `translation-memory.json` (racine du dépôt).
 
 | | |
 |---|---|
